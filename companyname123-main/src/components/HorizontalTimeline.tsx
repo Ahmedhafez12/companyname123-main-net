@@ -17,20 +17,6 @@ const HorizontalTimeline: React.FC<HorizontalTimelineProps> = ({ events = [], cl
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const isHoveringRef = useRef(false);
 
-  // Safety check: return early if no events
-  if (!events || events.length === 0) {
-    return (
-      <div className={`w-full ${className}`}>
-        <div className="text-center py-12 text-white/60">
-          <p>No timeline events to display.</p>
-        </div>
-      </div>
-    );
-  }
-
-  // Calculate minimum width for the timeline container (viewport-aware)
-  const minWidth = events.length * 200; // Reduced base width, will be adjusted with clamp
-
   // Automatic horizontal scrolling with hover pause
   useEffect(() => {
     const container = scrollContainerRef.current;
@@ -89,6 +75,20 @@ const HorizontalTimeline: React.FC<HorizontalTimelineProps> = ({ events = [], cl
       window.cancelAnimationFrame(frameId);
     };
   }, [events.length]);
+
+  // Safety check: return early if no events (after hooks, so hook order is stable)
+  if (!events || events.length === 0) {
+    return (
+      <div className={`w-full ${className}`}>
+        <div className="text-center py-12 text-white/60">
+          <p>No timeline events to display.</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Calculate minimum width for the timeline container (viewport-aware)
+  const minWidth = events.length * 200; // Reduced base width, will be adjusted with clamp
   
   return (
     <>

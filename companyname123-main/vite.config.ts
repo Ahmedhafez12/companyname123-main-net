@@ -25,7 +25,6 @@ function netlifyFunctionsDev(env: Record<string, string>): Plugin {
           for (const [k, v] of Object.entries(result.headers || {})) res.setHeader(k, v as string);
           res.end(result.body);
         } catch (err) {
-          // eslint-disable-next-line no-console
           console.error(`[netlify-fn dev] ${fnName} failed:`, err);
           res.statusCode = 500;
           res.setHeader('Content-Type', 'application/json');
