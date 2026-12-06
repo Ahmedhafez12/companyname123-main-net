@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ShareNetwork, Shield, Users, Lightning, Globe, Code } from "phosphor-react";
+import { ShareNetwork, Shield, Lightning, Globe } from "phosphor-react";
 
 export default function VennDiagram2() {
   const [hoveredSection, setHoveredSection] = useState<string | null>(null);

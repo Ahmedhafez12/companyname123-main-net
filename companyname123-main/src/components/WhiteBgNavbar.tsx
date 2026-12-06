@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Menu, X, Phone, Globe, Mail } from "lucide-react";
+import { ChevronDown, Menu, X, Phone, Mail } from "lucide-react";
 import styled from "styled-components";
 import Logo from "./Logo";
 import { useTranslation, useLocale } from "../i18n";
@@ -90,46 +90,6 @@ const NavContainer = styled.div`
   }
 `;
 
-const GlowLine = styled.div<{ $scrolled: boolean }>`
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  overflow: hidden;
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 200%;
-    height: 100%;
-    background: linear-gradient(
-      to right,
-      transparent,
-      #a6ce39,
-      #7cccbf,
-      #44c8f5,
-      transparent
-    );
-    opacity: ${(props) => (props.$scrolled ? 0 : 0.8)};
-    transition: opacity 0.5s ease;
-    animation: ${(props) =>
-      props.$scrolled ? "none" : "glowLine 5s linear infinite"};
-    transform-origin: center;
-  }
-
-  @keyframes glowLine {
-    0% {
-      transform: translateX(-50%);
-    }
-    100% {
-      transform: translateX(0%);
-    }
-  }
-`;
-
 const VerticalSeparator = styled.div<{ $scrolled: boolean }>`
   display: none;
   height: 1.5rem;
@@ -186,37 +146,6 @@ const RightNavSection = styled.div`
 
   @media (min-width: 1024px) and (max-width: 1279px) {
     gap: 0.25rem;
-  }
-`;
-
-const SupportLink = styled.p<{ $scrolled: boolean }>`
-  display: flex;
-  align-items: center;
-  padding: 0.375rem 0.75rem;
-  color: ${(props) =>
-    props.$scrolled ? `${BRAND_COLORS.primary}CC` : BRAND_COLORS.white};
-  font-family: ${TYPOGRAPHY.body};
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-radius: 0.375rem;
-  cursor: pointer;
-
-  &:hover {
-    color: ${BRAND_COLORS.secondary};
-  }
-
-  svg {
-    margin-right: 0.5rem;
-    width: 1rem;
-    height: 1rem;
-  }
-
-  html[dir="rtl"] & svg {
-    margin-right: 0;
-    margin-left: 0.5rem;
   }
 `;
 
@@ -493,19 +422,6 @@ const DropdownSubItem = styled(Link)`
 
 const DropdownSection = styled.div`
   padding: 0.375rem 0;
-`;
-
-const DropdownSectionTitle = styled.div`
-  padding: 0.375rem 0.75rem;
-  font-family: ${TYPOGRAPHY.heading};
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: ${BRAND_COLORS.primary};
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  opacity: 0.6;
-  border-bottom: 1px solid ${BRAND_COLORS.whiteOpacity["10"]};
-  margin-bottom: 0.1875rem;
 `;
 
 const DropdownSectionTitleLink = styled(Link)`

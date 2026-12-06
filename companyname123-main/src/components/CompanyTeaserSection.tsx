@@ -205,7 +205,7 @@ export default function CompanyTeaserSection({ backgroundImage = DEFAULT_IMAGE }
             aria-hidden
             loading="lazy"
             decoding="async"
-            fetchpriority="low"
+            fetchPriority="low"
           />
         </ImageLayer>
       </ImageColumn>

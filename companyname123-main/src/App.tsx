@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { Routes, Route, useLocation, Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ErrorBoundary } from "react-error-boundary";
@@ -36,7 +36,6 @@ const TRANSPARENT_NAVBAR_PATHS = [
 const NAVBAR2_PREVIEW_PATH = "/preview/navbar2";
 
 function ErrorFallback({
-  error,
   resetErrorBoundary,
 }: {
   error: Error;

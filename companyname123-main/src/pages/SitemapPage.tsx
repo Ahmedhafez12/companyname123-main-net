@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import PageSEO from '../utils/PageSEO';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
