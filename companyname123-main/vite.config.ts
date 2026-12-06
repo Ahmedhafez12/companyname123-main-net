@@ -1,8 +1,6 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { visualizer } from 'rollup-plugin-visualizer';
-import viteCompression from 'vite-plugin-compression';
-import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 
 // Dev-only middleware: proxy /.netlify/functions/* to the function handlers.
 // Lets `npm run dev` invoke Netlify Functions without needing `netlify dev`.
@@ -49,31 +47,16 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     netlifyFunctionsDev(loadEnv(mode, process.cwd(), '')),
-    viteCompression({
-      algorithm: 'gzip',
-      ext: '.gz',
-    }),
-    viteCompression({
-      algorithm: 'brotliCompress',
-      ext: '.br',
-    }),
-    ViteImageOptimizer({
-      jpg: {
-        quality: 80,
-      },
-      png: {
-        quality: 80,
-      },
-      webp: {
-        quality: 80,
-      },
-    }),
-    visualizer({
-      open: false,
-      gzipSize: true,
-      brotliSize: true,
-      template: 'treemap',
-    }),
+    // Bundle treemap (stats.html) only for `npm run analyze`.
+    // Netlify compresses responses itself and images are pre-optimized with
+    // `npm run optimize-images`, so no compression/image plugins run here.
+    mode === 'analyze' &&
+      visualizer({
+        open: false,
+        gzipSize: true,
+        brotliSize: true,
+        template: 'treemap',
+      }),
   ],
   build: {
     rollupOptions: {

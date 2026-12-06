@@ -263,7 +263,6 @@ function TelecommunicationsPage() {
 
   const breadcrumbs = [
     { name: tp.breadcrumbs.home, path: localePath('/') },
-    { name: tp.breadcrumbs.whatWeDo, path: localePath('/what-we-do') },
     { name: tp.breadcrumbs.telecom, path: localePath('/what-we-do/telecommunications') },
   ];
 

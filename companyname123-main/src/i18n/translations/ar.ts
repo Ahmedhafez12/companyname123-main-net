@@ -121,7 +121,6 @@ const ar: Translations = {
       { name: "الرئيسية", href: "/ar" },
       { name: "من نحن", href: "/ar/about/overview" },
       { name: "ماذا نفعل", href: "/ar/what-we-do/telecommunications" },
-      { name: "الحلول", href: "/ar/solutions" },
       { name: "تواصل معنا", href: "/ar/contact" },
     ],
     aboutUs: "من نحن",
@@ -326,7 +325,6 @@ const ar: Translations = {
         links: [
           { name: "الرئيسية", path: "/" },
           { name: "من نحن", path: "/about" },
-          { name: "حلول", path: "/solutions" },
           { name: "عملاؤنا", path: "/customers" },
           { name: "شركاؤنا", path: "/partners" },
           { name: "تواصل معنا", path: "/contact" },

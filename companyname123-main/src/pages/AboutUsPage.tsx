@@ -44,16 +44,16 @@ const IMG = {
   heroMain: '/assets/Telecommunications/Modern_premium_corporate_photography_for_a_network_541700df21.jpeg',
   heroSide: '/assets/Telecommunications/Telecom_tower_connecting_landscape_7cdb458686.jpeg',
   pillars: [
-    '/assets/abstracts/Highresolution_abstract_digital_art_for_web_compon_delpmaspu.png',
-    '/assets/abstracts/Highresolution_abstract_digital_art_for_web_compon_delpmaspu1.png',
-    '/assets/abstracts/Highresolution_abstract_digital_art_for_web_compon_delpmaspu2.png',
+    '/assets/abstracts/Highresolution_abstract_digital_art_for_web_compon_delpmaspu.webp',
+    '/assets/abstracts/Highresolution_abstract_digital_art_for_web_compon_delpmaspu1.webp',
+    '/assets/abstracts/Highresolution_abstract_digital_art_for_web_compon_delpmaspu2.webp',
   ],
-  vision: '/assets/abstracts/Abstract_isometric_grid_of_interconnected_hexagons_delpmaspu.png',
+  vision: '/assets/abstracts/Abstract_isometric_grid_of_interconnected_hexagons_delpmaspu.webp',
   strengthWide: '/assets/Telecommunications/Network_company_server_corridor_78627a8092.jpeg',
   strengthTrack: '/assets/CommandandControl/Leadership_team_reviewing_map_5bf849bbcf.jpeg',
-  whyBg: '/assets/abstracts/Abstract_digital_art_featuring_flowing_data_stream_delpmaspu.png',
-  edge: '/assets/abstracts/Abstract_web_background_minimalist_neural_network__delpmaspu.png',
-  cta: '/assets/abstracts/Digital_stream_of_information_abstract_flowing_fib_delpmaspu.png',
+  whyBg: '/assets/abstracts/Abstract_digital_art_featuring_flowing_data_stream_delpmaspu.webp',
+  edge: '/assets/abstracts/Abstract_web_background_minimalist_neural_network__delpmaspu.webp',
+  cta: '/assets/abstracts/Digital_stream_of_information_abstract_flowing_fib_delpmaspu.webp',
 };
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -1096,7 +1096,7 @@ function CtaSection({ containerClass }: { containerClass: string }) {
                 <DirectionalArrow isRTL={isRTL} />
               </span>
             </Link>
-            <Link to={localePath('/what-we-do')} className="btn-secondary inline-flex items-center gap-2 px-7 py-3.5 text-sm sm:text-base">
+            <Link to={localePath('/what-we-do/telecommunications')} className="btn-secondary inline-flex items-center gap-2 px-7 py-3.5 text-sm sm:text-base">
               {a.labels.exploreSolutions}
             </Link>
           </div>

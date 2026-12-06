@@ -126,7 +126,6 @@ const en: Translations = {
       { name: "Home", href: "/" },
       { name: "About Us", href: "/about/overview" },
       { name: "What We Do", href: "/what-we-do/telecommunications" },
-      { name: "Solutions", href: "/solutions" },
       { name: "Contact", href: "/contact" },
     ],
     aboutUs: "About Us",
@@ -334,7 +333,6 @@ const en: Translations = {
         links: [
           { name: "Home", path: "/" },
           { name: "About Us", path: "/about" },
-          { name: "Solutions", path: "/solutions" },
           { name: "Our Customers", path: "/customers" },
           { name: "Our Partners", path: "/partners" },
           { name: "Contact", path: "/contact" },
