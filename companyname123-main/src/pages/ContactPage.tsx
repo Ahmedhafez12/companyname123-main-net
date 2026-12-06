@@ -20,7 +20,8 @@ import {
 import { z } from 'zod';
 import Footer from '../components/Footer';
 import { useTranslation, useLocale } from '../i18n';
-import { C, EASE, Eyebrow, GradientText, SectionTitle, pad, reveal } from '../components/solutions/SolutionKit';
+import { Eyebrow, GradientText, SectionTitle } from '../components/solutions/SolutionKit';
+import { C, EASE, pad, reveal } from '../components/solutions/solutionKitUtils';
 
 /* ─── form schema ─── */
 const formSchema = z.object({

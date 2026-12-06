@@ -38,17 +38,8 @@ import PageSEO from '../utils/PageSEO';
 import FAQSection from '../components/FAQSection';
 import Footer from '../components/Footer';
 import { useTranslation, useLocale } from '../i18n';
-import {
-  C,
-  CtaBand,
-  EASE,
-  GradientText,
-  SectionHeader,
-  SolutionHero,
-  pad,
-  reveal,
-  useHashScroll,
-} from '../components/solutions/SolutionKit';
+import { CtaBand, GradientText, SectionHeader, SolutionHero } from '../components/solutions/SolutionKit';
+import { C, EASE, pad, reveal, useHashScroll } from '../components/solutions/solutionKitUtils';
 
 const CC = '/assets/CommandandControl/';
 const TEL = '/assets/Telecommunications/';

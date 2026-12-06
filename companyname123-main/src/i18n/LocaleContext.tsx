@@ -1,19 +1,6 @@
-import React, { createContext, useContext, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-
-type Locale = 'en' | 'ar';
-type Dir = 'ltr' | 'rtl';
-
-interface LocaleContextValue {
-  locale: Locale;
-  dir: Dir;
-  isRTL: boolean;
-  basePath: string;
-  localePath: (path: string) => string;
-  switchLocale: () => void;
-}
-
-const LocaleContext = createContext<LocaleContextValue | null>(null);
+import { LocaleContext, type Dir, type Locale, type LocaleContextValue } from './useLocale';
 
 function stripLocalePrefix(pathname: string): string {
   if (pathname === '/ar' || pathname.startsWith('/ar/')) {
@@ -46,10 +33,4 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   }), [locale, dir, isRTL, basePath, navigate]);
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
-}
-
-export function useLocale(): LocaleContextValue {
-  const ctx = useContext(LocaleContext);
-  if (!ctx) throw new Error('useLocale must be used within a LocaleProvider');
-  return ctx;
 }
