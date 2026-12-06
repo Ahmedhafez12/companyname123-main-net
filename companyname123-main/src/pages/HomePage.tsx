@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpLeft,
@@ -9,21 +9,13 @@ import {
   Cloud,
   ShareNetwork,
   Shield,
-  Database,
   HardDrives,
-  Cpu,
   Globe,
   Rocket,
   Monitor,
   Code,
   GridFour,
   Brain,
-  Envelope,
-  Phone,
-  MapPin,
-  TwitterLogo,
-  LinkedinLogo,
-  InstagramLogo,
 } from "phosphor-react";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
@@ -86,14 +78,6 @@ const BRAND_COLORS = {
 const TYPOGRAPHY = {
   heading: '"Rubik", system-ui, sans-serif',
   body: '"Inter", system-ui, sans-serif',
-};
-
-// --- Fluid Typography Scale (Mobile-First) ---
-const FLUID_TYPOGRAPHY = {
-  h1: "clamp(2.5rem, 5vw + 1rem, 4.5rem)",
-  h2: "clamp(2rem, 4vw + 0.75rem, 3.5rem)",
-  h3: "clamp(1.5rem, 3vw + 0.5rem, 2.5rem)",
-  h4: "clamp(1.25rem, 2vw + 0.5rem, 1.75rem)",
 };
 
 // --- Services constant and icon map for dynamic rendering ---
@@ -254,14 +238,6 @@ export const CUSTOMERS: CustomerItem[] = [
   },
 ];
 
-const FEATURED_CUSTOMER = {
-  quote:
-    "Our mission is simple: to provide the reliable, high-performance infrastructure you need to stay ahead. As the industry evolves, we remain committed to your growth and to delivering the precision your operations demand.",
-  name: "Company's CEO",
-  title: "Chief Executive Officer",
-  company: "HTC",
-};
-
 export function ServiceCard({
   id,
   title,
@@ -303,166 +279,6 @@ export function ServiceCard({
   );
 }
 
-// Styled components remain unchanged
-const ServicesGridSection = styled.section`
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background: transparent;
-  overflow: hidden;
-`;
-
-const ServicesContainer = styled.div`
-  width: 100%;
-  max-width: 80rem;
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 2.5rem);
-  overflow: hidden;
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-`;
-
-const ServicesTitle = styled(motion.h2)`
-  font-family: ${TYPOGRAPHY.heading};
-  font-size: clamp(1.75rem, 3.5vh, 2.75rem);
-  font-weight: 700;
-  text-align: center;
-  color: ${BRAND_COLORS.white};
-  margin-bottom: clamp(0.75rem, 1.5vh, 1rem);
-
-  span {
-    background: linear-gradient(
-      135deg,
-      ${BRAND_COLORS.secondary},
-      ${BRAND_COLORS.cta}
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-`;
-
-const ServicesSubtitle = styled(motion.p)`
-  font-family: ${TYPOGRAPHY.body};
-  font-size: clamp(1rem, 2vh, 1.25rem);
-  text-align: center;
-  color: ${BRAND_COLORS.whiteOpacity["80"]};
-  margin-bottom: clamp(0.75rem, 2vh, 1.25rem);
-  max-width: 48rem;
-  margin-left: auto;
-  margin-right: auto;
-`;
-
-const CategorySection = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  flex: 1;
-  min-height: 0;
-  padding: clamp(0.75rem, 2vh, 1.5rem) 0;
-`;
-
-const CategoryHeader = styled(motion.h3)`
-  font-family: ${TYPOGRAPHY.heading};
-  font-size: clamp(1.5rem, 4vh, 2.5rem);
-  font-weight: 700;
-  color: ${BRAND_COLORS.white};
-  margin-bottom: 0;
-  margin-top: 0;
-  text-align: center;
-  position: relative;
-  padding-bottom: clamp(0.5rem, 1.5vh, 1rem);
-
-  &::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: clamp(48px, 8vw, 72px);
-    height: 2px;
-    background: linear-gradient(
-      90deg,
-      ${BRAND_COLORS.secondary},
-      ${BRAND_COLORS.cta},
-      ${BRAND_COLORS.secondary}
-    );
-    border-radius: 2px;
-  }
-
-  span {
-    background: linear-gradient(
-      135deg,
-      ${BRAND_COLORS.secondary},
-      ${BRAND_COLORS.cta}
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    display: inline-block;
-    position: relative;
-  }
-`;
-
-const CategoryHeaderRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 0.5rem 1rem;
-  margin-bottom: clamp(0.5rem, 1vh, 0.75rem);
-`;
-
-const ServicesGrid = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(0.75rem, 2vh, 1.5rem);
-  width: 100%;
-  overflow: hidden;
-  padding-bottom: clamp(0.75rem, 2vh, 1.5rem);
-  flex: 1;
-  min-height: 0;
-  align-content: center;
-
-  @media (min-width: 768px) {
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    grid-auto-rows: minmax(0, 1fr);
-    max-height: 65vh;
-    gap: clamp(1rem, 2vh, 1.5rem);
-  }
-
-  @media (min-width: 1024px) {
-    max-height: 70vh;
-    gap: clamp(1rem, 2.5vh, 1.75rem);
-    padding-bottom: clamp(1rem, 2vh, 1.5rem);
-  }
-`;
-
-const ServiceCardWrapper = styled(motion.div)`
-  background: ${BRAND_COLORS.primaryOpacity["20"]};
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid ${BRAND_COLORS.primaryOpacity["20"]};
-  border-radius: clamp(0.5rem, 1.25vh, 1rem);
-  padding: clamp(1rem, 2.5vh, 1.75rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  min-height: 0;
-  overflow: hidden;
-  height: 100%;
-  text-decoration: none;
-  color: inherit;
-`;
-
 const ServiceCardGlassWrapper = styled(Link)`
   position: relative;
   display: flex;
@@ -496,20 +312,6 @@ const ServiceCardGlassWrapper = styled(Link)`
   }
 `;
 
-const ServiceIcon = styled.div`
-  color: ${BRAND_COLORS.cta};
-  margin-bottom: clamp(0.5rem, 1.5vh, 1rem);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-
-  svg {
-    width: clamp(2rem, 4.5vh, 2.75rem);
-    height: clamp(2rem, 4.5vh, 2.75rem);
-  }
-`;
-
 const ServiceTitle = styled.h3`
   font-family: ${TYPOGRAPHY.heading};
   font-size: clamp(0.875rem, 1.75vw, 1.375rem);
@@ -525,195 +327,6 @@ const ServiceTitle = styled.h3`
     font-size: 0.9375rem;
   }
 `;
-
-const ServiceDescription = styled.p`
-  font-family: ${TYPOGRAPHY.body};
-  font-size: clamp(0.75rem, 1.25vw, 1.0625rem);
-  line-height: 1.45;
-  color: ${BRAND_COLORS.whiteOpacity["80"]};
-  margin-bottom: 0;
-  margin-top: 0;
-  overflow: hidden;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-
-  @media (max-width: 639px) {
-    font-size: 0.75rem;
-  }
-`;
-
-const DigitalDemandsSection = styled.section`
-  padding: 6rem 0;
-  width: 100%;
-  background: transparent;
-`;
-
-const DemandsContainer = styled.div`
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 3rem);
-`;
-
-const DemandsTitle = styled(motion.h2)`
-  font-family: ${TYPOGRAPHY.heading};
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
-  text-align: center;
-  color: ${BRAND_COLORS.white};
-  margin-bottom: 1rem;
-
-  span {
-    background: linear-gradient(
-      135deg,
-      ${BRAND_COLORS.secondary},
-      ${BRAND_COLORS.cta}
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-`;
-
-const DemandsSubtitle = styled(motion.p)`
-  font-family: ${TYPOGRAPHY.body};
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  text-align: center;
-  color: ${BRAND_COLORS.whiteOpacity["80"]};
-  margin-bottom: 4rem;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-`;
-
-const DemandsGrid = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3rem;
-
-  @media (min-width: 768px) {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-  }
-
-  @media (min-width: 1024px) {
-    gap: 3rem;
-  }
-`;
-
-const DemandCard = styled(motion.div)`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 2rem;
-  background: ${BRAND_COLORS.primaryOpacity["20"]};
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid ${BRAND_COLORS.primaryOpacity["20"]};
-  border-radius: 1rem;
-  box-shadow: 0 8px 32px 0 ${BRAND_COLORS.primaryOpacity["20"]};
-`;
-
-const DemandIconWrapper = styled.div`
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.5rem;
-  color: ${BRAND_COLORS.cta};
-`;
-
-const DemandHeading = styled.h3`
-  font-family: ${TYPOGRAPHY.heading};
-  font-size: ${FLUID_TYPOGRAPHY.h3};
-  font-weight: 700;
-  color: ${BRAND_COLORS.white};
-  margin: 0 0 1rem 0;
-`;
-
-const DemandBody = styled.p`
-  font-family: ${TYPOGRAPHY.body};
-  font-size: clamp(1rem, 1.5vw, 1.125rem);
-  color: ${BRAND_COLORS.whiteOpacity["80"]};
-  margin: 0 0 1.5rem 0;
-  line-height: 1.6;
-`;
-
-const LiquidButton = styled.button`
-  position: relative;
-  padding: 0.875rem 2rem;
-  background: transparent;
-  border: 1px solid ${BRAND_COLORS.cta};
-  color: ${BRAND_COLORS.cta};
-  font-family: ${TYPOGRAPHY.heading};
-  font-size: 1rem;
-  font-weight: 600;
-  border-radius: 0.5rem;
-  cursor: pointer;
-  overflow: hidden;
-  transition: all 0.3s ease-out;
-  z-index: 1;
-
-  &::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(
-      135deg,
-      ${BRAND_COLORS.secondary},
-      ${BRAND_COLORS.cta}
-    );
-    z-index: -1;
-    transition: width 0.4s ease;
-  }
-
-  &:hover {
-    color: ${BRAND_COLORS.white};
-    border-color: ${BRAND_COLORS.cta};
-
-    &::before {
-      width: 100%;
-    }
-  }
-
-  &:active {
-    transform: scale(0.98);
-  }
-`;
-
-const DigitalDemandsComponent = () => {
-  const { t } = useTranslation();
-
-  const demands = [
-    t.homePage.reachScaleSpeed.reach,
-    t.homePage.reachScaleSpeed.scale,
-    t.homePage.reachScaleSpeed.speed,
-  ];
-
-  return (
-    <DigitalDemandsSection>
-      <DemandsContainer>
-        <DemandsGrid>
-          {demands.map((demand, index) => {
-            return (
-              <DemandCard key={index}>
-                <DemandHeading>{demand.title}</DemandHeading>
-                <DemandBody>{demand.description}</DemandBody>
-              </DemandCard>
-            );
-          })}
-        </DemandsGrid>
-      </DemandsContainer>
-    </DigitalDemandsSection>
-  );
-};
 
 function HomePage() {
   const { t } = useTranslation();

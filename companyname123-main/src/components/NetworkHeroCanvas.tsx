@@ -16,7 +16,6 @@ gsap.registerPlugin(ScrollTrigger);
 const COLOR_ACCENT = "#A6CE39";
 const COLOR_TEAL = "#7CCCBF";
 const COLOR_SKY = "#44C8F5";
-const COLOR_NAVY = "#005E96";
 
 // ─── Sequence config ─────────────────────────────────────────────────────────
 

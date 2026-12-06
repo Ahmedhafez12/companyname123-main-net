@@ -451,7 +451,7 @@ const HeroCarousel = () => {
         clearTimeout(timeoutId);
       }
     };
-  }, [currentSlide]);
+  }, [currentSlide, slides.length]);
 
   const goToSlide = (index: number) => {
     // Validate index
