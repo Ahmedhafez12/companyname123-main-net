@@ -6,11 +6,8 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# Allow Netlify Functions to pass through before SPA fallback
-[[redirects]]
-  from = "/.netlify/functions/*"
-  to = "/.netlify/functions/:splat"
-  status = 200
+# Netlify Functions at /.netlify/functions/* are served before redirects
+# are applied, so they need no rule (Netlify rejects /.netlify sources).
 
 # Optional cleaner alias /api/* -> /.netlify/functions/*
 [[redirects]]
