@@ -195,7 +195,7 @@ const ValuePropImagePlaceholder = styled.div`
   width: 100%;
   height: 100%;
   min-height: 220px;
-  background-image: url("/assets/abstracts/Digital_stream_of_information_abstract_flowing_fib_delpmaspu.png");
+  background-image: url("/assets/abstracts/Digital_stream_of_information_abstract_flowing_fib_delpmaspu.webp");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;

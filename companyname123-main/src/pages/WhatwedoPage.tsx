@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import PageSEO from '../utils/PageSEO';
 import FAQSection from '../components/FAQSection';
 import { motion } from 'framer-motion';
-import { WifiHigh, Cloud, Shield, ArrowRight, Lightning, Database, HardDrives, Cpu, Lock } from 'phosphor-react';
+import { WifiHigh, Cloud, Shield, ShareNetwork, ArrowRight, Lightning, Database, HardDrives, Cpu, Lock } from 'phosphor-react';
 import SolutionsCarousel from '../components/SolutionsCarousel';
 import Footer from '../components/Footer';
 import { useTranslation, useLocale } from '../i18n';
