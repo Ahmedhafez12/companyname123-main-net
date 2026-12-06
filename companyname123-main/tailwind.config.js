@@ -1,6 +1,10 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  // Tailwind's scanner reads JS like `if (!container)` / `!card` as the
+  // "important" modifier and emits !important copies of our custom
+  // .container/.card styles, some with empty selectors (CSS minify warnings).
+  blocklist: ['!container', '!card'],
   theme: {
     extend: {
       colors: {
