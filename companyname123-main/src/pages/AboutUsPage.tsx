@@ -1096,7 +1096,7 @@ function CtaSection({ containerClass }: { containerClass: string }) {
                 <DirectionalArrow isRTL={isRTL} />
               </span>
             </Link>
-            <Link to={localePath('/what-we-do')} className="btn-secondary inline-flex items-center gap-2 px-7 py-3.5 text-sm sm:text-base">
+            <Link to={localePath('/what-we-do/telecommunications')} className="btn-secondary inline-flex items-center gap-2 px-7 py-3.5 text-sm sm:text-base">
               {a.labels.exploreSolutions}
             </Link>
           </div>

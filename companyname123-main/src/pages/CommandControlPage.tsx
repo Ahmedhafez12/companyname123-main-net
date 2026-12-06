@@ -488,7 +488,6 @@ function CommandControlPage() {
 
   const breadcrumbs = [
     { name: cp.breadcrumbs.home, path: localePath('/') },
-    { name: cp.breadcrumbs.whatWeDo, path: localePath('/what-we-do') },
     { name: cp.breadcrumbs.commandControl, path: localePath('/what-we-do/command-control') },
   ];
 

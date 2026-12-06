@@ -11,8 +11,6 @@ import { useLocale, useTranslation } from "./i18n";
 const HomePage = lazy(() => import("./pages/HomePage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const AboutUsPage = lazy(() => import("./pages/AboutUsPage"));
-const WhatwedoPage = lazy(() => import("./pages/WhatwedoPage"));
-const SolutionsPage = lazy(() => import("./pages/SolutionsPage"));
 const CustomersPage = lazy(() => import("./pages/CustomersPage"));
 const PartnersPage = lazy(() => import("./pages/PartnersPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
@@ -147,7 +145,6 @@ function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/about/overview" element={<AboutUsPage />} />
-                <Route path="/what-we-do" element={<WhatwedoPage />} />
                 <Route
                   path="/what-we-do/command-control"
                   element={<CommandControlPage />}
@@ -156,7 +153,6 @@ function App() {
                   path="/what-we-do/telecommunications"
                   element={<TelecommunicationsPage />}
                 />
-                <Route path="/solutions" element={<SolutionsPage />} />
                 <Route path="/customers" element={<CustomersPage />} />
                 <Route path="/partners" element={<PartnersPage />} />
                 <Route path="/contact" element={<ContactPage />} />
@@ -173,7 +169,6 @@ function App() {
                 <Route path="/ar" element={<HomePage />} />
                 <Route path="/ar/about" element={<AboutPage />} />
                 <Route path="/ar/about/overview" element={<AboutUsPage />} />
-                <Route path="/ar/what-we-do" element={<WhatwedoPage />} />
                 <Route
                   path="/ar/what-we-do/command-control"
                   element={<CommandControlPage />}
@@ -182,7 +177,6 @@ function App() {
                   path="/ar/what-we-do/telecommunications"
                   element={<TelecommunicationsPage />}
                 />
-                <Route path="/ar/solutions" element={<SolutionsPage />} />
                 <Route path="/ar/customers" element={<CustomersPage />} />
                 <Route path="/ar/partners" element={<PartnersPage />} />
                 <Route path="/ar/contact" element={<ContactPage />} />

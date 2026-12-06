@@ -127,7 +127,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Solutions that fit your network and support digital transformation.",
     iconName: "WifiHigh",
-    href: "/solutions",
+    href: "/what-we-do/telecommunications",
   },
   {
     id: "connectivity-transmission",
@@ -135,21 +135,21 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Intelligent gateways that transform infrastructure into competitive advantage.",
     iconName: "Cloud",
-    href: "/solutions",
+    href: "/what-we-do/telecommunications",
   },
   {
     id: "unified-communication",
     title: "Unified Communication",
     description: "Bridge legacy and cloud for seamless collaboration.",
     iconName: "ShareNetwork",
-    href: "/solutions",
+    href: "/what-we-do/telecommunications",
   },
   {
     id: "access-lan-osp",
     title: "Access LAN and OSP",
     description: "Complete connectivity from fiber to Wi-Fi.",
     iconName: "Shield",
-    href: "/solutions",
+    href: "/what-we-do/telecommunications",
   },
   {
     id: "control-room-software",
