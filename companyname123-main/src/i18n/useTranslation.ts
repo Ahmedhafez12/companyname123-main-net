@@ -1,4 +1,4 @@
-import { useLocale } from './LocaleContext';
+import { useLocale } from './useLocale';
 import en from './translations/en';
 import ar from './translations/ar';
 import type { Translations } from './translations/types';

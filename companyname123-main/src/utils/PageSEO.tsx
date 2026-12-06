@@ -144,4 +144,3 @@ export default function PageSEO({
   );
 }
 
-export { SITE_URL, SITE_NAME };

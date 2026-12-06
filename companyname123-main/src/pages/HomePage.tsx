@@ -104,55 +104,6 @@ export type ServiceItem = {
   href: string;
 };
 
-export const SERVICES: ServiceItem[] = [
-  {
-    id: "system-integration",
-    title: "System Integration",
-    description:
-      "Solutions that fit your network and support digital transformation.",
-    iconName: "WifiHigh",
-    href: "/what-we-do/telecommunications",
-  },
-  {
-    id: "connectivity-transmission",
-    title: "Connectivity and Transmission",
-    description:
-      "Intelligent gateways that transform infrastructure into competitive advantage.",
-    iconName: "Cloud",
-    href: "/what-we-do/telecommunications",
-  },
-  {
-    id: "unified-communication",
-    title: "Unified Communication",
-    description: "Bridge legacy and cloud for seamless collaboration.",
-    iconName: "ShareNetwork",
-    href: "/what-we-do/telecommunications",
-  },
-  {
-    id: "access-lan-osp",
-    title: "Access LAN and OSP",
-    description: "Complete connectivity from fiber to Wi-Fi.",
-    iconName: "Shield",
-    href: "/what-we-do/telecommunications",
-  },
-  {
-    id: "control-room-software",
-    title: "Control Room & Software",
-    description:
-      "Ergonomic operations and custom software with intuitive interfaces.",
-    iconName: "Monitor",
-    href: "/what-we-do/command-control",
-  },
-  {
-    id: "video-walls-infrastructure",
-    title: "Video Walls & Infrastructure",
-    description:
-      "High-resolution video walls and flexible server infrastructure for scale.",
-    iconName: "GridFour",
-    href: "/what-we-do/command-control",
-  },
-];
-
 export type CustomerItem = {
   id: string;
   name: string;
@@ -160,83 +111,6 @@ export type CustomerItem = {
   industry: string;
   slug: string;
 };
-
-export const CUSTOMERS: CustomerItem[] = [
-  // Keeping your data array unchanged
-  {
-    id: "stc",
-    name: "STC",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e3/STC-01.svg",
-    industry: "Telecommunications",
-    slug: "stc",
-  },
-  {
-    id: "bt",
-    name: "BT",
-    logoUrl: "https://static.cdnlogo.com/logos/b/58/bt-3.svg",
-    industry: "Telecommunications",
-    slug: "bt",
-  },
-  {
-    id: "ericsson",
-    name: "Ericsson",
-    logoUrl:
-      "https://companieslogo.com/img/orig/ERIC_BIG-6f963a82.png?t=1720244491",
-    industry: "Technology",
-    slug: "ericsson",
-  },
-  {
-    id: "hp",
-    name: "HP",
-    logoUrl: "https://companieslogo.com/img/orig/HPQ-30e5d607.png?t=1740329963",
-    industry: "Technology",
-    slug: "hp",
-  },
-  {
-    id: "microsoft",
-    name: "Microsoft",
-    logoUrl: "https://uhf.microsoft.com/images/microsoft/RE1Mu3b.png",
-    industry: "Technology",
-    slug: "microsoft",
-  },
-  {
-    id: "nokia",
-    name: "Nokia",
-    logoUrl: "https://www.nokia.com/themes/custom/onenokia_reskin/logo.svg",
-    industry: "Telecommunications",
-    slug: "nokia",
-  },
-  {
-    id: "citibank",
-    name: "Citibank",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Citi.svg",
-    industry: "Financial Services",
-    slug: "citibank",
-  },
-  {
-    id: "ibm",
-    name: "IBM",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg",
-    industry: "Technology",
-    slug: "ibm",
-  },
-  {
-    id: "oracle",
-    name: "Oracle",
-    logoUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg",
-    industry: "Technology",
-    slug: "oracle",
-  },
-  {
-    id: "xerox",
-    name: "Xerox",
-    logoUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/6/68/Xerox_logo.svg",
-    industry: "Technology",
-    slug: "xerox",
-  },
-];
 
 export function ServiceCard({
   id,

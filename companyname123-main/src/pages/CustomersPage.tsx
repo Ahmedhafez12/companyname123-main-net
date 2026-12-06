@@ -15,16 +15,8 @@ import PageSEO from '../utils/PageSEO';
 import Footer from '../components/Footer';
 import LogoPlate from '../components/brands/LogoPlate';
 import { useTranslation, useLocale } from '../i18n';
-import {
-  C,
-  CtaBand,
-  EASE,
-  GradientText,
-  PrimaryLink,
-  SectionHeader,
-  pad,
-  reveal,
-} from '../components/solutions/SolutionKit';
+import { CtaBand, GradientText, PrimaryLink, SectionHeader } from '../components/solutions/SolutionKit';
+import { C, EASE, pad, reveal } from '../components/solutions/solutionKitUtils';
 
 type Sector = 'telecom' | 'finance' | 'technology';
 
