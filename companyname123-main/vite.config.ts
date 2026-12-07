@@ -64,7 +64,6 @@ export default defineConfig(({ mode }) => ({
           'react-vendor': ['react', 'react-dom'],
           'animation-vendor': ['framer-motion'],
           'gsap-vendor': ['gsap'],
-          'styled-vendor': ['styled-components'],
         },
       },
     },
