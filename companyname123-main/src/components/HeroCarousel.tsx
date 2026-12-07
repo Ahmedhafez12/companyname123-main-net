@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight } from "phosphor-react";
-import styled, { css } from "styled-components";
+import { ArrowRight } from "@phosphor-icons/react";
+import s from "./HeroCarousel.module.css";
+import { withClass } from "../utils/withClass";
 import { Link } from "react-router-dom";
 import HeroCustomersBanner from "./HeroCustomersBanner";
 import { useTranslation, useLocale } from "../i18n";
@@ -49,12 +50,6 @@ const BRAND_COLORS = {
   },
 };
 
-// Typography Variables
-const TYPOGRAPHY = {
-  heading: '"Rubik", system-ui, sans-serif',
-  body: '"Inter", system-ui, sans-serif',
-};
-
 // Slide data (local assets from /assets/Telecommunications and /assets/Command & Control)
 type Slide = {
   id: number;
@@ -78,343 +73,40 @@ const SLIDE_LINKS = [
 ];
 
 /* Extend background to cover padding and any viewport gap so no section background shows at top/bottom */
-const SlideContainer = styled.div`
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(-1 * clamp(5rem, 10vh, 6rem));
-  bottom: -2rem;
-  width: 100%;
-  overflow: hidden;
-`;
+const SlideContainer = withClass('div', s.slideContainer);
 
-const BackgroundImage = styled.div<{
-  $imageUrl: string;
-  $zoomActive: boolean;
-  $slideDurationMs: number;
-}>`
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url(${(props) => props.$imageUrl});
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  transform-origin: center center;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+const BackgroundImage = withClass<'div', { $imageUrl: string; $zoomActive: boolean; $slideDurationMs: number }>('div', s.backgroundImage, { data: ['$zoomActive'], vars: { $imageUrl: '--bg-image', $slideDurationMs: '--slide-duration-ms' } });
 
-  @keyframes hero-carousel-bg-zoom {
-    0%,
-    100% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.12);
-    }
-  }
+const BackgroundImageMotionWrap = withClass(motion.div, s.backgroundImageMotionWrap);
 
-  ${(props) =>
-    props.$zoomActive
-      ? css`
-          animation-name: hero-carousel-bg-zoom;
-          animation-duration: ${props.$slideDurationMs}ms;
-          animation-timing-function: ease-in-out;
-          animation-fill-mode: both;
-          animation-iteration-count: 1;
-        `
-      : css`
-          animation: none;
-          transform: scale(1);
-        `}
-`;
+const Overlay = withClass(motion.div, s.overlay);
 
-const BackgroundImageMotionWrap = styled(motion.div)`
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-`;
+const ContentContainer = withClass('div', s.contentContainer);
 
-const Overlay = styled.div`
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    135deg,
-    ${BRAND_COLORS.blackOpacity["80"]} 0%,
-    ${BRAND_COLORS.blackOpacity["60"]} 50%,
-    ${BRAND_COLORS.blackOpacity["40"]} 100%
-  );
-  z-index: 1;
-`;
+const GlassCard = withClass(motion.div, s.glassCard);
 
-const ContentContainer = styled.div`
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 3rem);
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  overflow: hidden;
-`;
+const SlideTitle = withClass(motion.h1, s.slideTitle);
 
-const GlassCard = styled(motion.div)`
-  background: ${BRAND_COLORS.primaryOpacity["40"]};
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid ${BRAND_COLORS.primaryOpacity["40"]};
-  border-radius: 1.5rem;
-  padding: clamp(1.25rem, 4vw, 3.5rem);
-  max-width: 42rem;
-  width: 100%;
-  box-shadow: 0 8px 32px 0 ${BRAND_COLORS.primaryOpacity["40"]};
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.875rem, 2vw, 1.5rem);
-  overflow: hidden;
-  word-wrap: break-word;
-  hyphens: none;
-  -webkit-hyphens: none;
-  position: relative;
+const SlideDepartment = withClass<typeof motion.div, { $color: string }>(motion.div, s.slideDepartment, { vars: { $color: '--dept-color' } });
 
-  @media (max-width: 639px) {
-    border-radius: 0.875rem;
-    max-width: 100%;
-    margin: 0 0.75rem;
-    background: rgba(0, 50, 90, 0.82);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-`;
+const SlideSubline = withClass(motion.p, s.slideSubline);
 
-const SlideTitle = styled(motion.h1)`
-  font-family: ${TYPOGRAPHY.heading};
-  font-size: clamp(1.375rem, 4vw + 0.5rem, 3.5rem);
-  font-weight: 700;
-  color: ${BRAND_COLORS.white};
-  margin: 0;
-  line-height: 1.2;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  hyphens: none;
-  -webkit-hyphens: none;
+const CTAButtonWrapper = withClass(motion.div, s.cTAButtonWrapper);
 
-  .gradient-text {
-    background: linear-gradient(
-      135deg,
-      ${BRAND_COLORS.cta},
-      ${BRAND_COLORS.highlight},
-      ${BRAND_COLORS.secondary}
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-`;
+const CTAButton = withClass(Link, s.cTAButton);
 
-const SlideDepartment = styled(motion.div)<{ $color: string }>`
-  font-family: ${TYPOGRAPHY.body};
-  font-size: clamp(0.75rem, 1.25vw, 0.875rem);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: ${(props) => props.$color};
-  margin-bottom: 0.5rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  hyphens: none;
-  -webkit-hyphens: none;
-  flex-shrink: 0;
-
-  &::before {
-    content: "";
-    width: 40px;
-    height: 2px;
-    background: linear-gradient(90deg, ${(props) => props.$color}, transparent);
-    flex-shrink: 0;
-  }
-`;
-
-const SlideSubline = styled(motion.p)`
-  font-family: ${TYPOGRAPHY.body};
-  font-size: clamp(0.9rem, 1.5vw, 1.25rem);
-  color: ${BRAND_COLORS.whiteOpacity["80"]};
-  margin: 0;
-  line-height: 1.6;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  hyphens: none;
-  -webkit-hyphens: none;
-
-  @media (max-width: 639px) {
-    /* Clamp to 2 lines on very small screens */
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-`;
-
-const CTAButtonWrapper = styled(motion.div)`
-  margin-top: 0.5rem;
-  width: fit-content;
-`;
-
-const CTAButton = styled(Link)`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.875rem 2rem;
-  background: transparent;
-  backdrop-filter: blur(2px);
-  color: ${BRAND_COLORS.white};
-  font-family: ${TYPOGRAPHY.heading};
-  font-size: clamp(0.875rem, 1.5vw, 1rem);
-  font-weight: 600;
-  border: 1px solid ${BRAND_COLORS.whiteOpacity["20"]};
-  border-radius: 0.5rem;
-  text-decoration: none;
-  transition: all 0.3s ease;
-
-  &:hover {
-    background: ${BRAND_COLORS.whiteOpacity["10"]};
-    border-color: ${BRAND_COLORS.whiteOpacity["40"]};
-    transform: translateY(-2px);
-  }
-
-  svg {
-    transition: transform 0.3s ease;
-  }
-
-  &:hover svg {
-    transform: translateX(4px);
-  }
-`;
-
-const ProgressContainer = styled.div`
-  position: absolute;
-  bottom: 1.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 4;
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-
-  @media (max-width: 640px) {
-    bottom: 1rem;
-    gap: 0.375rem;
-  }
-`;
+const ProgressContainer = withClass('div', s.progressContainer);
 
 /* Outer element is the 44px tap/keyboard target; inner track holds the visual 3px bar */
-const ProgressBar = styled.div<{ $isActive: boolean }>`
-  width: 60px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  background: transparent;
-  border-radius: 4px;
+const ProgressBar = withClass<'div', { $isActive: boolean }>('div', s.progressBar, { drop: ['$isActive'] });
 
-  &:focus {
-    outline: none;
-  }
-  &:focus-visible {
-    outline: 2px solid rgba(255, 255, 255, 0.75);
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
+const ProgressBarTrack = withClass<'div', { $isActive: boolean }>('div', s.progressBarTrack, { data: ['$isActive'] });
 
-  @media (max-width: 640px) {
-    width: 40px;
-  }
-`;
+const ProgressFill = withClass(motion.div, s.progressFill);
 
-const ProgressBarTrack = styled.div<{ $isActive: boolean }>`
-  width: 100%;
-  height: 3px;
-  background: ${(props) =>
-    props.$isActive
-      ? BRAND_COLORS.whiteOpacity["30"]
-      : BRAND_COLORS.whiteOpacity["10"]};
-  border-radius: 2px;
-  overflow: hidden;
-  position: relative;
-  pointer-events: none;
+const BannerWrapper = withClass('div', s.bannerWrapper);
 
-  @media (max-width: 640px) {
-    height: 2px;
-  }
-`;
-
-const ProgressFill = styled(motion.div)`
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(
-    90deg,
-    ${BRAND_COLORS.cta},
-    ${BRAND_COLORS.secondary}
-  );
-  border-radius: 2px;
-`;
-
-const BannerWrapper = styled.div`
-  position: absolute;
-  bottom: 3.5rem;
-  left: 0;
-  right: 0;
-  width: 100%;
-  z-index: 3;
-  padding: 0;
-
-  @media (max-width: 640px) {
-    bottom: 2.75rem;
-  }
-`;
-
-const HeroSection = styled.section`
-  position: relative;
-  width: 100%;
-  /* Full-fold height — match NetworkHeroCanvas / CompanyTeaser pattern */
-  height: min(100dvh, 100svh);
-  min-height: 100dvh;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding-top: clamp(4rem, 10vh, 6rem);
-  padding-bottom: clamp(
-    5rem,
-    12vh,
-    7rem
-  ); /* reserve space for banner + progress */
-
-  /* Fix for iOS Safari 100vh issue */
-  @supports (-webkit-touch-callout: none) {
-    height: -webkit-fill-available;
-    min-height: -webkit-fill-available;
-  }
-
-  @media (max-width: 639px) {
-    height: 100dvh;
-    min-height: 100dvh;
-    align-items: flex-start;
-    padding-top: clamp(4.5rem, 14vw, 5.5rem);
-    padding-bottom: 6.5rem;
-  }
-`;
+const HeroSection = withClass('section', s.heroSection);
 
 const HeroCarousel = () => {
   const { t } = useTranslation();
@@ -514,13 +206,12 @@ const HeroCarousel = () => {
               }}
             >
               <BackgroundImage
-                $imageUrl={slide.image}
+                $imageUrl={`url("${slide.image}")`}
                 $zoomActive={isActive}
                 $slideDurationMs={slideDuration}
               />
             </BackgroundImageMotionWrap>
             <Overlay
-              as={motion.div}
               initial={false}
               animate={isActive ? { opacity: 1 } : { opacity: 0 }}
               transition={{ duration: transitionDuration / 1000 }}

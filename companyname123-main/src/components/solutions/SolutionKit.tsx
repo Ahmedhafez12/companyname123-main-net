@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowDown } from 'phosphor-react';
+import { ArrowRight, ArrowDown } from '@phosphor-icons/react';
 import Breadcrumbs from '../Breadcrumbs';
 import { useTranslation, useLocale } from '../../i18n';
 import { C, EASE, GRADIENT_TEXT, pad, reveal } from './solutionKitUtils';

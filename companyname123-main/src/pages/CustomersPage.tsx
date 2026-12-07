@@ -10,7 +10,7 @@ import {
   Heartbeat,
   Lightning,
   ShieldStar,
-} from 'phosphor-react';
+} from '@phosphor-icons/react';
 import PageSEO from '../utils/PageSEO';
 import Footer from '../components/Footer';
 import LogoPlate from '../components/brands/LogoPlate';

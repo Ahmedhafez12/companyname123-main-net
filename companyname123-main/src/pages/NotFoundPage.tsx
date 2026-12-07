@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Compass, ArrowRight, House } from "phosphor-react";
+import { Compass, ArrowRight, House } from "@phosphor-icons/react";
 import { useLocale, useTranslation } from "../i18n";
 
 function NotFoundPage() {

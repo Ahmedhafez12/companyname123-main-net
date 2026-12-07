@@ -24,7 +24,7 @@ import {
   Eye,
   Phone,
   Envelope,
-} from 'phosphor-react';
+} from '@phosphor-icons/react';
 import HeroScrollIndicator from '../components/HeroScrollIndicator';
 import { useTranslation, useLocale } from '../i18n';
 

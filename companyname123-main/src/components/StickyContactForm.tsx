@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, PaperPlaneTilt, CheckCircle, WarningCircle, CaretUp } from 'phosphor-react';
+import { X, PaperPlaneTilt, CheckCircle, WarningCircle, CaretUp } from '@phosphor-icons/react';
 import { z } from 'zod';
 import { useTranslation, useLocale } from '../i18n';
 
