@@ -33,7 +33,7 @@ import {
   Storefront,
   Train,
   TrendDown,
-} from 'phosphor-react';
+} from '@phosphor-icons/react';
 import PageSEO from '../utils/PageSEO';
 import FAQSection from '../components/FAQSection';
 import Footer from '../components/Footer';

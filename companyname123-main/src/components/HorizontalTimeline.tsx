@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar } from 'phosphor-react';
+import { Calendar } from '@phosphor-icons/react';
 
 export interface TimelineEvent {
   date: string;

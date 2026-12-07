@@ -20,7 +20,7 @@ import {
   ShareNetwork,
   ShieldCheck,
   TreeStructure,
-} from "phosphor-react";
+} from "@phosphor-icons/react";
 import { useTranslation, useLocale } from "../i18n";
 
 // --- Brand palette (matches tailwind theme) ---

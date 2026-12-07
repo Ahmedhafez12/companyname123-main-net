@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CaretRight, House } from 'phosphor-react';
+import { CaretRight, House } from '@phosphor-icons/react';
 import { useLocale } from '../i18n';
 
 interface BreadcrumbItem {

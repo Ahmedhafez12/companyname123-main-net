@@ -16,7 +16,7 @@ import {
   Phone,
   Shield,
   User,
-} from 'phosphor-react';
+} from '@phosphor-icons/react';
 import { z } from 'zod';
 import Footer from '../components/Footer';
 import { useTranslation, useLocale } from '../i18n';

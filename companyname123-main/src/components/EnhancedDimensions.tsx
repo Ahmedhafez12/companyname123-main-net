@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ShareNetwork, Shield, Users } from 'phosphor-react';
+import { ShareNetwork, Shield, Users } from '@phosphor-icons/react';
 
 export default function EnhancedDimensions() {
   const [selectedDimension, setSelectedDimension] = useState<number | null>(null);

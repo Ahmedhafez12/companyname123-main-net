@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight } from "phosphor-react";
+import { ArrowRight } from "@phosphor-icons/react";
 import styled, { css } from "styled-components";
 import { Link } from "react-router-dom";
 import HeroCustomersBanner from "./HeroCustomersBanner";

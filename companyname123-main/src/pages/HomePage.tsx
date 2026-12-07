@@ -16,7 +16,7 @@ import {
   Code,
   GridFour,
   Brain,
-} from "phosphor-react";
+} from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 import ContactContent from "../components/ContactContent";

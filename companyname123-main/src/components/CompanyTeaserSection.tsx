@@ -2,7 +2,7 @@ import { useRef, useState, useCallback } from "react";
 import { motion, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
-import { ArrowRight } from "phosphor-react";
+import { ArrowRight } from "@phosphor-icons/react";
 import { useTranslation, useLocale } from "../i18n";
 
 const MAGNETIC_STRENGTH = 0.25;
