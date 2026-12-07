@@ -19,7 +19,7 @@ const COLOR_SKY = "#44C8F5";
 
 // ─── Sequence config ─────────────────────────────────────────────────────────
 
-const FRAME_COUNT = 100;
+const FRAME_COUNT = 50;
 const MIN_LOADED_COUNT = Math.ceil(FRAME_COUNT * 0.2);
 const SEQUENCE_BASE = "/images/hero-sequence";
 const SOURCE_CROP_BOTTOM_PX = 50;
