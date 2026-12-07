@@ -15,18 +15,18 @@ interface HeroCustomersBannerProps {
 }
 
 const DEFAULT_CUSTOMERS: HeroKeyCustomer[] = [
-  { name: "STC", logo: "https://upload.wikimedia.org/wikipedia/commons/e/e3/STC-01.svg" },
-  { name: "BT", logo: "https://static.cdnlogo.com/logos/b/58/bt-3.svg" },
-  { name: "Ericsson", logo: "https://companieslogo.com/img/orig/ERIC_BIG-6f963a82.png?t=1720244491" },
-  { name: "HP", logo: "https://upload.wikimedia.org/wikipedia/commons/4/46/Hewlett_Packard_Enterprise_logo.svg" },
-  { name: "Microsoft", logo: "https://uhf.microsoft.com/images/microsoft/RE1Mu3b.png" },
-  { name: "Nokia", logo: "https://upload.wikimedia.org/wikipedia/commons/0/02/Nokia_wordmark.svg" },
-  { name: "Citibank", logo: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Citi.svg" },
-  { name: "IBM", logo: "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" },
-  { name: "Goldman Sachs", logo: "https://static.wikia.nocookie.net/logopedia/images/b/b7/Goldman_Sachs_monogram_2024.svg" },
+  { name: "STC", logo: "/assets/logos/stc.svg" },
+  { name: "BT", logo: "/assets/logos/bt.svg" },
+  { name: "Ericsson", logo: "/assets/logos/ericsson.png" },
+  { name: "HP", logo: "/assets/logos/hpe.svg" },
+  { name: "Microsoft", logo: "/assets/logos/microsoft.png" },
+  { name: "Nokia", logo: "/assets/logos/nokia-wordmark.svg" },
+  { name: "Citibank", logo: "/assets/logos/citi.svg" },
+  { name: "IBM", logo: "/assets/logos/ibm.svg" },
+  { name: "Goldman Sachs", logo: "/assets/logos/goldman-sachs-monogram.svg" },
   { name: "Oracle", logo: "/assets/oracle-logo.svg" },
-  { name: "Xerox", logo: "https://upload.wikimedia.org/wikipedia/commons/6/68/Xerox_logo.svg" },
-  { name: "JP Morgan", logo: "https://www.jpmorgan.com/content/dam/logos-global/logo-jpm-brown.svg" },
+  { name: "Xerox", logo: "/assets/logos/xerox.svg" },
+  { name: "JP Morgan", logo: "/assets/logos/jpmorgan.svg" },
 ];
 
 const CUSTOMER_WEBSITES: Record<string, string> = {

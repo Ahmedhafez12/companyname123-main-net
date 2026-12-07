@@ -21,18 +21,18 @@ import { C, EASE, pad, reveal } from '../components/solutions/solutionKitUtils';
 type Sector = 'telecom' | 'finance' | 'technology';
 
 const CUSTOMERS: { name: string; logo: string; sector: Sector }[] = [
-  { name: 'STC', logo: 'https://upload.wikimedia.org/wikipedia/commons/e/e3/STC-01.svg', sector: 'telecom' },
-  { name: 'BT', logo: 'https://static.cdnlogo.com/logos/b/58/bt-3.svg', sector: 'telecom' },
-  { name: 'Ericsson', logo: 'https://companieslogo.com/img/orig/ERIC_BIG-6f963a82.png?t=1720244491', sector: 'telecom' },
-  { name: 'Nokia', logo: 'https://www.nokia.com/themes/custom/onenokia_reskin/logo.svg', sector: 'telecom' },
-  { name: 'Microsoft', logo: 'https://uhf.microsoft.com/images/microsoft/RE1Mu3b.png', sector: 'technology' },
-  { name: 'IBM', logo: 'https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg', sector: 'technology' },
-  { name: 'HP', logo: 'https://companieslogo.com/img/orig/HPQ-30e5d607.png?t=1740329963', sector: 'technology' },
+  { name: 'STC', logo: '/assets/logos/stc.svg', sector: 'telecom' },
+  { name: 'BT', logo: '/assets/logos/bt.svg', sector: 'telecom' },
+  { name: 'Ericsson', logo: '/assets/logos/ericsson.png', sector: 'telecom' },
+  { name: 'Nokia', logo: '/assets/logos/nokia.svg', sector: 'telecom' },
+  { name: 'Microsoft', logo: '/assets/logos/microsoft.png', sector: 'technology' },
+  { name: 'IBM', logo: '/assets/logos/ibm.svg', sector: 'technology' },
+  { name: 'HP', logo: '/assets/logos/hp.png', sector: 'technology' },
   { name: 'Oracle', logo: '/assets/oracle-logo.svg', sector: 'technology' },
-  { name: 'Xerox', logo: 'https://upload.wikimedia.org/wikipedia/commons/6/68/Xerox_logo.svg', sector: 'technology' },
-  { name: 'Citibank', logo: 'https://upload.wikimedia.org/wikipedia/commons/1/1b/Citi.svg', sector: 'finance' },
-  { name: 'Goldman Sachs', logo: 'https://www.vhv.rs/dpng/d/504-5049178_goldman-sachs-logo-goldman-sachs-logo-svg-hd.png', sector: 'finance' },
-  { name: 'JP Morgan', logo: 'https://www.jpmorgan.com/content/dam/logos-global/logo-jpm-brown.svg', sector: 'finance' },
+  { name: 'Xerox', logo: '/assets/logos/xerox.svg', sector: 'technology' },
+  { name: 'Citibank', logo: '/assets/logos/citi.svg', sector: 'finance' },
+  { name: 'Goldman Sachs', logo: '/assets/logos/goldman-sachs.png', sector: 'finance' },
+  { name: 'JP Morgan', logo: '/assets/logos/jpmorgan.svg', sector: 'finance' },
 ];
 
 const SECTORS: Sector[] = ['telecom', 'finance', 'technology'];
