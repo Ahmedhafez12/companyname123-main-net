@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import PageSEO from '../utils/PageSEO';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m as motion } from 'framer-motion';
 import {
   ArrowUpLeft,
   ArrowUpRight,
@@ -17,24 +17,18 @@ import {
   Shield,
   User,
 } from '@phosphor-icons/react';
-import { z } from 'zod';
+import { validateContactForm, type ContactFormData } from '../utils/validateContactForm';
 import Footer from '../components/Footer';
 import { useTranslation, useLocale } from '../i18n';
 import { Eyebrow, GradientText, SectionTitle } from '../components/solutions/SolutionKit';
 import { C, EASE, pad, reveal } from '../components/solutions/solutionKitUtils';
 
 /* ─── form schema ─── */
-const formSchema = z.object({
-  name: z.string().min(1, '__name__'),
-  email: z.string().email('__email__'),
-  subject: z.string().min(1, '__subject__'),
-  message: z.string().min(1, '__message__'),
-});
-type FormData = z.infer<typeof formSchema>;
+type FormData = ContactFormData;
 
 const EMAIL = 'htc@hajztel.com.sa';
 const PHONE_HREF = 'tel:+966114059419';
-const HERO_IMAGE = '/assets/Telecommunications/Modern_premium_corporate_photography_for_a_network_3245f7ce8c.jpeg';
+const HERO_IMAGE = '/assets/Telecommunications/Modern_premium_corporate_photography_for_a_network_3245f7ce8c.webp';
 const MAP_QUERY = 'Prince Abdulaziz bin Musaid bin Jalawi St, Riyadh, Saudi Arabia';
 
 /* ─── Contact channel card (hero) ─── */
@@ -169,15 +163,12 @@ function ContactPage() {
       return;
     }
 
-    const validationMessages: Record<string, string> = {
-      __name__: t.contactValidation.nameRequired,
-      __email__: t.contactValidation.emailInvalid,
-      __subject__: t.contactValidation.subjectRequired,
-      __message__: t.contactValidation.messageRequired,
-    };
-
     try {
-      formSchema.parse(formData);
+      const fieldErrors = validateContactForm(formData, t.contactValidation);
+      if (Object.keys(fieldErrors).length) {
+        setErrors(fieldErrors);
+        return;
+      }
 
       const res = await fetch('/.netlify/functions/send-email', {
         method: 'POST',
@@ -191,20 +182,9 @@ function ContactPage() {
       setFormData({ name: '', email: '', subject: '', message: '' });
       setSubmitStatus('success');
       statusTimeoutRef.current = setTimeout(() => setSubmitStatus('idle'), 6000);
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        const fieldErrors: Partial<FormData> = {};
-        error.errors.forEach((err) => {
-          if (err.path[0]) {
-            const key = err.path[0] as keyof FormData;
-            fieldErrors[key] = validationMessages[err.message] ?? err.message;
-          }
-        });
-        setErrors(fieldErrors);
-      } else {
-        setSubmitStatus('error');
-        statusTimeoutRef.current = setTimeout(() => setSubmitStatus('idle'), 6000);
-      }
+    } catch {
+      setSubmitStatus('error');
+      statusTimeoutRef.current = setTimeout(() => setSubmitStatus('idle'), 6000);
     } finally {
       setIsSubmitting(false);
     }

@@ -1,5 +1,5 @@
 import { useRef, useState, useCallback } from "react";
-import { motion, useInView } from "framer-motion";
+import { m as motion, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
 import s from "./CompanyTeaserSection.module.css";
 import { withClass } from "../utils/withClass";
@@ -27,7 +27,7 @@ const Paragraph = withClass('p', s.paragraph);
 
 const CtaButton = withClass(motion(Link), s.ctaButton);
 
-const DEFAULT_IMAGE = "/assets/Telecommunications/Network_company_server_corridor_a386952677.jpeg";
+const DEFAULT_IMAGE = "/assets/Telecommunications/Network_company_server_corridor_a386952677.webp";
 
 interface CompanyTeaserSectionProps {
   backgroundImage?: string;

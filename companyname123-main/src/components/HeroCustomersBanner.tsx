@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import { useTranslation, useLocale } from "../i18n";
 

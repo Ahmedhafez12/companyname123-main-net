@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
-  motion,
+  m as motion,
   useInView,
   useReducedMotion,
 } from "framer-motion";
@@ -67,31 +67,31 @@ function useShowcaseData(category: ShowcaseCategory) {
           icon: TreeStructure,
           ...s.systemIntegration,
           href: localePath(`${base}#system-integration`),
-          image: `${TELECOM_IMG}${MODERN}63fec3bc12.jpeg`,
+          image: `${TELECOM_IMG}${MODERN}63fec3bc12.webp`,
         },
         {
           icon: Broadcast,
           ...s.connectivity,
           href: localePath(`${base}#connectivity-transmission`),
-          image: `${TELECOM_IMG}Telecom_tower_connecting_landscape_7cdb458686.jpeg`,
+          image: `${TELECOM_IMG}Telecom_tower_connecting_landscape_7cdb458686.webp`,
         },
         {
           icon: ShareNetwork,
           ...s.unifiedCommunication,
           href: localePath(`${base}#unified-communication`),
-          image: `${TELECOM_IMG}${MODERN}541700df21.jpeg`,
+          image: `${TELECOM_IMG}${MODERN}541700df21.webp`,
         },
         {
           icon: PlugsConnected,
           ...s.accessLan,
           href: localePath(`${base}#access-lan-osp`),
-          image: `${TELECOM_IMG}${MODERN}45a0fc7f40.jpeg`,
+          image: `${TELECOM_IMG}${MODERN}45a0fc7f40.webp`,
         },
         {
           icon: ShieldCheck,
           ...s.militaryCritical,
           href: localePath(`${base}#military-critical-communication`),
-          image: `${TELECOM_IMG}Satellite_dish_array_signal_beams_15aa8e2a0d.jpeg`,
+          image: `${TELECOM_IMG}Satellite_dish_array_signal_beams_15aa8e2a0d.webp`,
         },
       ] as ShowcaseItem[],
     };
@@ -110,31 +110,31 @@ function useShowcaseData(category: ShowcaseCategory) {
         icon: Monitor,
         ...s.controlRoom,
         href,
-        image: `${CC_IMG}Control_room_with_screens_37be293209.jpeg`,
+        image: `${CC_IMG}Control_room_with_screens_37be293209.webp`,
       },
       {
         icon: Code,
         ...s.software,
         href,
-        image: `${CC_IMG}${MODERN}9802d7d127.jpeg`,
+        image: `${CC_IMG}${MODERN}9802d7d127.webp`,
       },
       {
         icon: GridFour,
         ...s.videoWalls,
         href,
-        image: `${CC_IMG}${MODERN}42589d16b5.jpeg`,
+        image: `${CC_IMG}${MODERN}42589d16b5.webp`,
       },
       {
         icon: HardDrives,
         ...s.servers,
         href,
-        image: `${CC_IMG}${MODERN}3fbc7ceb1d.jpeg`,
+        image: `${CC_IMG}${MODERN}3fbc7ceb1d.webp`,
       },
       {
         icon: Brain,
         ...s.aiSoftware,
         href,
-        image: `${CC_IMG}${MODERN}db5915e486.jpeg`,
+        image: `${CC_IMG}${MODERN}db5915e486.webp`,
       },
     ] as ShowcaseItem[],
   };

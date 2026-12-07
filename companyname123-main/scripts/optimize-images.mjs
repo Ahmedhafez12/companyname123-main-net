@@ -9,6 +9,8 @@
 // - PNG:  capped at MAX_WIDTH and recompressed losslessly.
 // A file is only replaced when the result is at least 10% smaller, so running
 // this repeatedly is safe and does not keep degrading quality.
+// - Hero frames (hero-sequence*/*.webp) also get an AVIF copy (q50), which
+//   NetworkHeroCanvas prefers when the browser supports it.
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
@@ -60,3 +62,13 @@ for (const file of targets) {
 console.log(
   `\n${targets.length} images: ${(before / 1048576).toFixed(1)} MB -> ${(after / 1048576).toFixed(1)} MB`,
 );
+
+// AVIF copies of the hero frames, regenerated when missing or older than the WebP.
+let avifCount = 0;
+for (const file of targets.filter((f) => /hero-sequence[^/\\]*[/\\].*\.webp$/i.test(f))) {
+  const avif = file.replace(/\.webp$/i, ".avif");
+  if (fs.existsSync(avif) && fs.statSync(avif).mtimeMs >= fs.statSync(file).mtimeMs) continue;
+  await sharp(fs.readFileSync(file)).avif({ quality: 50, effort: 6 }).toFile(avif);
+  avifCount += 1;
+}
+if (avifCount) console.log(`${avifCount} hero frame AVIF copies written`);

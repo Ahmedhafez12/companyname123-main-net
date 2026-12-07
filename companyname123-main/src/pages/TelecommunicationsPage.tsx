@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import {
   ArrowsLeftRight,
   Broadcast,
@@ -21,18 +21,18 @@ const IMG = '/assets/Telecommunications/';
 const MODERN = 'Modern_premium_corporate_photography_for_a_network_';
 
 const UNITS = [
-  { id: 'system-integration', icon: TreeStructure, image: `${IMG}${MODERN}63fec3bc12.jpeg` },
-  { id: 'connectivity-transmission', icon: Broadcast, image: `${IMG}Telecom_tower_with_glowing_waves_ae5fd516ef.jpeg` },
-  { id: 'unified-communication', icon: ShareNetwork, image: `${IMG}${MODERN}3c849b12e7.jpeg` },
-  { id: 'access-lan-osp', icon: PlugsConnected, image: `${IMG}${MODERN}45a0fc7f40.jpeg` },
-  { id: 'military-critical-communication', icon: ShieldCheck, image: `${IMG}Satellite_dish_array_signal_beams_facef61a0d.jpeg` },
+  { id: 'system-integration', icon: TreeStructure, image: `${IMG}${MODERN}63fec3bc12.webp` },
+  { id: 'connectivity-transmission', icon: Broadcast, image: `${IMG}Telecom_tower_with_glowing_waves_ae5fd516ef.webp` },
+  { id: 'unified-communication', icon: ShareNetwork, image: `${IMG}${MODERN}3c849b12e7.webp` },
+  { id: 'access-lan-osp', icon: PlugsConnected, image: `${IMG}${MODERN}45a0fc7f40.webp` },
+  { id: 'military-critical-communication', icon: ShieldCheck, image: `${IMG}Satellite_dish_array_signal_beams_facef61a0d.webp` },
 ];
 
 const STANDARD_ICONS = [ArrowsLeftRight, Rocket, Lifebuoy];
 
-const HERO_IMAGE = `${IMG}${MODERN}fb8c7d724c.jpeg`;
-const STANDARDS_IMAGE = `${IMG}Network_company_server_corridor_78627a8092.jpeg`;
-const CTA_IMAGE = `${IMG}Telecom_tower_with_glowing_waves_2c069c0613.jpeg`;
+const HERO_IMAGE = `${IMG}${MODERN}fb8c7d724c.webp`;
+const STANDARDS_IMAGE = `${IMG}Network_company_server_corridor_78627a8092.webp`;
+const CTA_IMAGE = `${IMG}Telecom_tower_with_glowing_waves_2c069c0613.webp`;
 
 type Unit = { id: string; title: string; description: string; image: string; icon: React.ElementType };
 

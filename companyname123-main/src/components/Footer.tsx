@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import { Envelope, Phone, MapPin, ArrowUpRight, CaretDown } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
 import Logo from "./Logo";

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowDown,
   ArrowUpLeft,
@@ -30,8 +30,8 @@ const PARTNERS = [
 ];
 
 const VALUE_ICONS = [ArrowsLeftRight, Package, ChartLineUp, Rocket, TrendUp];
-const VALUE_IMAGE = '/assets/Telecommunications/Modern_premium_corporate_photography_for_a_network_926ae64b7c.jpeg';
-const CTA_IMAGE = '/assets/Telecommunications/Satellite_dish_array_signal_beams_15aa8e2a0d.jpeg';
+const VALUE_IMAGE = '/assets/Telecommunications/Modern_premium_corporate_photography_for_a_network_926ae64b7c.webp';
+const CTA_IMAGE = '/assets/Telecommunications/Satellite_dish_array_signal_beams_15aa8e2a0d.webp';
 
 const hostname = (url: string) => {
   try {
@@ -91,7 +91,7 @@ function Orbit() {
 
       {/* hub */}
       <div className="absolute inset-[36%] rounded-full flex items-center justify-center border border-white/15" style={{ background: `radial-gradient(circle at 30% 30%, ${C.primary}, ${C.bg})`, boxShadow: `0 0 0 10px ${C.bg}66, 0 0 60px ${C.secondary}55` }}>
-        <img src="/assets/hajz-navbar-logo.png" alt="HTC" className="w-[78%] h-auto" />
+        <img src="/assets/hajz-navbar-logo.webp" alt="HTC" className="w-[78%] h-auto" />
       </div>
     </div>
   );

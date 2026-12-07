@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import PageSEO from '../utils/PageSEO';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { Link, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion, useInView } from 'framer-motion';
+import { AnimatePresence, m as motion, useInView, LazyMotion, domMax } from 'framer-motion';
 import {
   Trophy,
   Calendar,
@@ -41,16 +41,16 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const GRADIENT_TEXT = `linear-gradient(135deg, ${C.cta}, ${C.accent}, ${C.secondary})`;
 
 const IMG = {
-  heroMain: '/assets/Telecommunications/Modern_premium_corporate_photography_for_a_network_541700df21.jpeg',
-  heroSide: '/assets/Telecommunications/Telecom_tower_connecting_landscape_7cdb458686.jpeg',
+  heroMain: '/assets/Telecommunications/Modern_premium_corporate_photography_for_a_network_541700df21.webp',
+  heroSide: '/assets/Telecommunications/Telecom_tower_connecting_landscape_7cdb458686.webp',
   pillars: [
     '/assets/abstracts/Highresolution_abstract_digital_art_for_web_compon_delpmaspu.webp',
     '/assets/abstracts/Highresolution_abstract_digital_art_for_web_compon_delpmaspu1.webp',
     '/assets/abstracts/Highresolution_abstract_digital_art_for_web_compon_delpmaspu2.webp',
   ],
   vision: '/assets/abstracts/Abstract_isometric_grid_of_interconnected_hexagons_delpmaspu.webp',
-  strengthWide: '/assets/Telecommunications/Network_company_server_corridor_78627a8092.jpeg',
-  strengthTrack: '/assets/CommandandControl/Leadership_team_reviewing_map_5bf849bbcf.jpeg',
+  strengthWide: '/assets/Telecommunications/Network_company_server_corridor_78627a8092.webp',
+  strengthTrack: '/assets/CommandandControl/Leadership_team_reviewing_map_5bf849bbcf.webp',
   whyBg: '/assets/abstracts/Abstract_digital_art_featuring_flowing_data_stream_delpmaspu.webp',
   edge: '/assets/abstracts/Abstract_web_background_minimalist_neural_network__delpmaspu.webp',
   cta: '/assets/abstracts/Digital_stream_of_information_abstract_flowing_fib_delpmaspu.webp',
@@ -1117,4 +1117,14 @@ function CtaSection({ containerClass }: { containerClass: string }) {
   );
 }
 
-export default AboutUsPage;
+// This page uses layout animations, which need framer-motion's larger
+// domMax feature set. Loading it here keeps it out of the shared bundle.
+function AboutUsPageWithLayoutFeatures() {
+  return (
+    <LazyMotion features={domMax}>
+      <AboutUsPage />
+    </LazyMotion>
+  );
+}
+
+export default AboutUsPageWithLayoutFeatures;
