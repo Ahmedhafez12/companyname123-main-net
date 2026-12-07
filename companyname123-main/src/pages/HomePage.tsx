@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { m as motion, useInView } from "framer-motion";
 import { ArrowUpLeft, ArrowUpRight } from "@phosphor-icons/react";
 import ContactContent from "../components/ContactContent";
 import PageSEO from "../utils/PageSEO";

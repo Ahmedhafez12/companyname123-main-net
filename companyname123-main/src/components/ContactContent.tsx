@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import {
   Envelope,
   Phone,
@@ -11,7 +11,7 @@ import {
   CheckCircle,
   ArrowRight,
 } from "@phosphor-icons/react";
-import { z } from "zod";
+import { validateContactForm } from "../utils/validateContactForm";
 import { useTranslation, useLocale } from "../i18n";
 
 const C = {
@@ -27,18 +27,6 @@ const FONT = {
   body: '"Rubik", system-ui, sans-serif',
 } as const;
 
-const makeFormSchema = (msgs: {
-  nameRequired: string;
-  emailInvalid: string;
-  subjectRequired: string;
-  messageRequired: string;
-}) =>
-  z.object({
-    name: z.string().min(1, msgs.nameRequired),
-    email: z.string().email(msgs.emailInvalid),
-    subject: z.string().min(1, msgs.subjectRequired),
-    message: z.string().min(1, msgs.messageRequired),
-  });
 type FormData = { name: string; email: string; subject: string; message: string };
 
 const fadeUp = {
@@ -62,7 +50,6 @@ interface ContactContentProps {
 const ContactContent: React.FC<ContactContentProps> = ({ compact = false }) => {
   const { t } = useTranslation();
   const { isRTL } = useLocale();
-  const formSchema = makeFormSchema(t.contactValidation);
 
   const formRef = useRef<HTMLFormElement>(null);
   const [formData, setFormData] = useState<FormData>({
@@ -111,7 +98,11 @@ const ContactContent: React.FC<ContactContentProps> = ({ compact = false }) => {
     }
 
     try {
-      formSchema.parse(formData);
+      const fieldErrors = validateContactForm(formData, t.contactValidation);
+      if (Object.keys(fieldErrors).length) {
+        setErrors(fieldErrors);
+        return;
+      }
 
       const res = await fetch("/.netlify/functions/send-email", {
         method: "POST",
@@ -128,21 +119,12 @@ const ContactContent: React.FC<ContactContentProps> = ({ compact = false }) => {
         () => setSubmitStatus("idle"),
         6000,
       );
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        const fieldErrors: Partial<FormData> = {};
-        error.errors.forEach((err) => {
-          if (err.path[0])
-            fieldErrors[err.path[0] as keyof FormData] = err.message;
-        });
-        setErrors(fieldErrors);
-      } else {
-        setSubmitStatus("error");
-        statusTimeoutRef.current = setTimeout(
-          () => setSubmitStatus("idle"),
-          6000,
-        );
-      }
+    } catch {
+      setSubmitStatus("error");
+      statusTimeoutRef.current = setTimeout(
+        () => setSubmitStatus("idle"),
+        6000,
+      );
     } finally {
       setIsSubmitting(false);
     }

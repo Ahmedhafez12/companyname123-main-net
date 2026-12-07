@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import PageSEO from '../utils/PageSEO';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import Footer from '../components/Footer';
 import { useTranslation, useLocale } from '../i18n';
 

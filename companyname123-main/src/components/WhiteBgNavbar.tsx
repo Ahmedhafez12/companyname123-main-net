@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Menu, X, Phone, Mail } from "lucide-react";
+import { m as motion, AnimatePresence } from "framer-motion";
+import { CaretDown, List, X, Phone, Envelope } from "@phosphor-icons/react";
 import s from "./WhiteBgNavbar.module.css";
 import { withClass } from "../utils/withClass";
 import Logo from "./Logo";
@@ -54,7 +54,7 @@ const BRAND_COLORS = {
 // Typography Variables
 const TYPOGRAPHY = {
   heading: '"Rubik", system-ui, sans-serif',
-  body: '"Inter", system-ui, sans-serif',
+  body: '"Rubik", system-ui, sans-serif',
 };
 
 // Styled Components
@@ -274,7 +274,7 @@ const WhiteBgNavbar: React.FC<WhiteBgNavbarProps> = ({ basePath }) => {
                 $scrolled={scrolled}
               >
                 {aboutItem.label}
-                <ChevronDown size={16} />
+                <CaretDown size={16} weight="bold" />
               </NavItemButton>
               <AnimatePresence>
                 {openDropdown === "about" && (
@@ -322,7 +322,7 @@ const WhiteBgNavbar: React.FC<WhiteBgNavbarProps> = ({ basePath }) => {
                 $scrolled={scrolled}
               >
                 {solutionsItem.label}
-                <ChevronDown size={16} />
+                <CaretDown size={16} weight="bold" />
               </NavItemButton>
               <AnimatePresence>
                 {openDropdown === "what-we-do" && (
@@ -380,7 +380,7 @@ const WhiteBgNavbar: React.FC<WhiteBgNavbarProps> = ({ basePath }) => {
                 $scrolled={scrolled}
               >
                 {impactItem.label}
-                <ChevronDown size={16} />
+                <CaretDown size={16} weight="bold" />
               </NavItemButton>
               <AnimatePresence>
                 {openDropdown === "our-impact" && (
@@ -403,11 +403,11 @@ const WhiteBgNavbar: React.FC<WhiteBgNavbarProps> = ({ basePath }) => {
           <RightNavSection>
             <LanguageSwitcher className={`text-sm font-medium ${scrolled ? 'text-[#005E96]' : 'text-white'} hover:text-[#44C8F5] transition-colors`} />
             <PhoneLink href="tel:+966114059419" $scrolled={scrolled}>
-              <Phone size={16} />
+              <Phone size={16} weight="bold" />
               <span dir="ltr">{t.footer.contactInfo[1].text}</span>
             </PhoneLink>
             <NavButton to={localePath("/contact")}>
-              <Mail size={16} />
+              <Envelope size={16} weight="bold" />
               <span>{contactItem.label}</span>
             </NavButton>
           </RightNavSection>
@@ -426,7 +426,7 @@ const WhiteBgNavbar: React.FC<WhiteBgNavbarProps> = ({ basePath }) => {
                   exit={{ opacity: 0, scale: 0.8, rotate: 90 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <X size={24} />
+                  <X size={24} weight="bold" />
                 </motion.div>
               ) : (
                 <motion.div
@@ -436,7 +436,7 @@ const WhiteBgNavbar: React.FC<WhiteBgNavbarProps> = ({ basePath }) => {
                   exit={{ opacity: 0, scale: 0.8, rotate: -90 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <Menu size={24} />
+                  <List size={24} weight="bold" />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -502,8 +502,9 @@ const WhiteBgNavbar: React.FC<WhiteBgNavbarProps> = ({ basePath }) => {
                     }}
                     aria-label="Toggle About Us submenu"
                   >
-                    <ChevronDown
+                    <CaretDown
                       size={16}
+                      weight="bold"
                       style={{
                         transform:
                           openMobileMenu === "about"
@@ -545,8 +546,9 @@ const WhiteBgNavbar: React.FC<WhiteBgNavbarProps> = ({ basePath }) => {
                   }
                 >
                   {solutionsItem.label}
-                  <ChevronDown
+                  <CaretDown
                     size={16}
+                    weight="bold"
                     style={{
                       transform:
                         openMobileMenu === "what-we-do"
@@ -597,8 +599,9 @@ const WhiteBgNavbar: React.FC<WhiteBgNavbarProps> = ({ basePath }) => {
                   }
                 >
                   {impactItem.label}
-                  <ChevronDown
+                  <CaretDown
                     size={16}
+                    weight="bold"
                     style={{
                       transform:
                         openMobileMenu === "our-impact"
@@ -669,7 +672,7 @@ const WhiteBgNavbar: React.FC<WhiteBgNavbarProps> = ({ basePath }) => {
                       letterSpacing: "0.02em",
                     }}
                   >
-                    <Phone size={16} />
+                    <Phone size={16} weight="bold" />
                     <span dir="ltr">{t.footer.contactInfo[1].text}</span>
                   </a>
 
@@ -702,7 +705,7 @@ const WhiteBgNavbar: React.FC<WhiteBgNavbarProps> = ({ basePath }) => {
                       e.currentTarget.style.transform = "translateY(0)";
                     }}
                   >
-                    <Mail size={16} />
+                    <Envelope size={16} weight="bold" />
                     {contactItem.label}
                   </Link>
                 </motion.div>

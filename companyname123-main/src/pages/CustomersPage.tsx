@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m as motion, useReducedMotion, LazyMotion, domMax } from 'framer-motion';
 import {
   ArrowDown,
   Bank,
@@ -38,8 +38,8 @@ const CUSTOMERS: { name: string; logo: string; sector: Sector }[] = [
 const SECTORS: Sector[] = ['telecom', 'finance', 'technology'];
 const SECTOR_COLOR: Record<Sector, string> = { telecom: C.secondary, finance: C.cta, technology: C.accent };
 
-const INDUSTRY_IMAGE = '/assets/CommandandControl/Modern_premium_corporate_photography_for_a_network_c6f6c6bbe5.jpeg';
-const CTA_IMAGE = '/assets/Telecommunications/Modern_premium_corporate_photography_for_a_network_17ab39d0a6.jpeg';
+const INDUSTRY_IMAGE = '/assets/CommandandControl/Modern_premium_corporate_photography_for_a_network_c6f6c6bbe5.webp';
+const CTA_IMAGE = '/assets/Telecommunications/Modern_premium_corporate_photography_for_a_network_17ab39d0a6.webp';
 
 // ── Hero: copy + scrolling logo columns ──────────────────────
 
@@ -330,4 +330,14 @@ function CustomersPage() {
   );
 }
 
-export default CustomersPage;
+// This page uses layout animations, which need framer-motion's larger
+// domMax feature set. Loading it here keeps it out of the shared bundle.
+function CustomersPageWithLayoutFeatures() {
+  return (
+    <LazyMotion features={domMax}>
+      <CustomersPage />
+    </LazyMotion>
+  );
+}
+
+export default CustomersPageWithLayoutFeatures;

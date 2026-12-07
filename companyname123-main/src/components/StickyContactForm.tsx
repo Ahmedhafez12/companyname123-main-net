@@ -1,17 +1,17 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { X, PaperPlaneTilt, CheckCircle, WarningCircle, CaretUp } from '@phosphor-icons/react';
-import { z } from 'zod';
+import { validateContactForm, type ContactFormData } from '../utils/validateContactForm';
 import { useTranslation, useLocale } from '../i18n';
 
-const formSchema = z.object({
-  name: z.string().min(1, 'Name is required'),
-  email: z.string().email('Invalid email format'),
-  subject: z.string().min(1, 'Subject is required'),
-  message: z.string().min(1, 'Message is required'),
-});
+const VALIDATION_MESSAGES = {
+  nameRequired: 'Name is required',
+  emailInvalid: 'Invalid email format',
+  subjectRequired: 'Subject is required',
+  messageRequired: 'Message is required',
+};
 
-type FormData = z.infer<typeof formSchema>;
+type FormData = ContactFormData;
 
 const StickyContactForm: React.FC = () => {
   const { t } = useTranslation();
@@ -65,7 +65,11 @@ const StickyContactForm: React.FC = () => {
     }
 
     try {
-      formSchema.parse(formData);
+      const fieldErrors = validateContactForm(formData, VALIDATION_MESSAGES);
+      if (Object.keys(fieldErrors).length) {
+        setErrors(fieldErrors);
+        return;
+      }
 
       const res = await fetch("/.netlify/functions/send-email", {
         method: "POST",
@@ -82,21 +86,11 @@ const StickyContactForm: React.FC = () => {
         setSubmitStatus('idle');
         setIsOpen(false);
       }, 3000);
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        const fieldErrors: Partial<FormData> = {};
-        error.errors.forEach((err) => {
-          if (err.path[0]) {
-            fieldErrors[err.path[0] as keyof FormData] = err.message;
-          }
-        });
-        setErrors(fieldErrors);
-      } else {
-        setSubmitStatus('error');
-        statusTimeoutRef.current = setTimeout(() => {
-          setSubmitStatus('idle');
-        }, 3000);
-      }
+    } catch {
+      setSubmitStatus('error');
+      statusTimeoutRef.current = setTimeout(() => {
+        setSubmitStatus('idle');
+      }, 3000);
     } finally {
       setIsSubmitting(false);
     }

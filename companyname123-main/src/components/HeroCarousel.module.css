@@ -125,7 +125,7 @@
 }
 
 .slideDepartment {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Rubik", system-ui, sans-serif;
   font-size: clamp(0.75rem, 1.25vw, 0.875rem);
   font-weight: 600;
   text-transform: uppercase;
@@ -151,7 +151,7 @@
 }
 
 .slideSubline {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Rubik", system-ui, sans-serif;
   font-size: clamp(0.9rem, 1.5vw, 1.25rem);
   color: rgba(255, 255, 255, 0.8);
   margin: 0;

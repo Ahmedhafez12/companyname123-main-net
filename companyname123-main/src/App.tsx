@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect } from "react";
 import { Routes, Route, useLocation, Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { ErrorBoundary } from "react-error-boundary";
 const WhiteBgNavbar = lazy(() => import("./components/WhiteBgNavbar"));
 const Navbar = lazy(() => import("./components/Navbar"));
@@ -21,7 +21,6 @@ const CommandControlPage = lazy(() => import("./pages/CommandControlPage"));
 const TelecommunicationsPage = lazy(
   () => import("./pages/TelecommunicationsPage"),
 );
-const Navbar2PreviewPage = lazy(() => import("./pages/Navbar2PreviewPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 const SandboxPage = lazy(() => import("./pages/SandboxPage"));
 
@@ -32,8 +31,6 @@ const TRANSPARENT_NAVBAR_PATHS = [
   "/about/overview",
   "/ar/about/overview",
 ] as const;
-
-const NAVBAR2_PREVIEW_PATH = "/preview/navbar2";
 
 function ErrorFallback({
   resetErrorBoundary,
@@ -102,7 +99,6 @@ function App() {
   const useTransparentNavbar = (
     TRANSPARENT_NAVBAR_PATHS as readonly string[]
   ).includes(location.pathname);
-  const isNavbar2Preview = location.pathname === NAVBAR2_PREVIEW_PATH;
 
   // Set HTML attributes based on locale
   useEffect(() => {
@@ -120,11 +116,9 @@ function App() {
 
   return (
     <div className="relative">
-      {!isNavbar2Preview && (
-        <Suspense fallback={null}>
-          {useTransparentNavbar ? <Navbar /> : <WhiteBgNavbar basePath="" />}
-        </Suspense>
-      )}
+      <Suspense fallback={null}>
+        {useTransparentNavbar ? <Navbar /> : <WhiteBgNavbar basePath="" />}
+      </Suspense>
 
       <ErrorBoundary
         FallbackComponent={ErrorFallback}
@@ -158,10 +152,6 @@ function App() {
                 <Route path="/privacy" element={<PrivacyPage />} />
                 <Route path="/terms" element={<TermsPage />} />
                 <Route path="/sitemap" element={<SitemapPage />} />
-                <Route
-                  path={NAVBAR2_PREVIEW_PATH}
-                  element={<Navbar2PreviewPage />}
-                />
                 <Route path="/sandbox" element={<SandboxPage />} />
 
                 {/* Arabic routes */}
@@ -191,7 +181,7 @@ function App() {
         </Suspense>
       </ErrorBoundary>
 
-      {!isNavbar2Preview && <StickyContactForm />}
+      <StickyContactForm />
     </div>
   );
 }

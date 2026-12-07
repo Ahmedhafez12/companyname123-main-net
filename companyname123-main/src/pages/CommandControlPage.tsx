@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m as motion, useInView, useReducedMotion, LazyMotion, domMax } from 'framer-motion';
 import {
   Armchair,
   Bank,
@@ -45,31 +45,31 @@ const CC = '/assets/CommandandControl/';
 const TEL = '/assets/Telecommunications/';
 const MODERN = 'Modern_premium_corporate_photography_for_a_network_';
 
-const HERO_IMAGE = `${CC}Control_room_with_screens_9c4c709e86.jpeg`;
-const CTA_IMAGE = `${CC}${MODERN}c4c5289792.jpeg`;
+const HERO_IMAGE = `${CC}Control_room_with_screens_9c4c709e86.webp`;
+const CTA_IMAGE = `${CC}${MODERN}c4c5289792.webp`;
 
 const SOLUTION_VISUALS = [
-  { icon: Armchair, image: `${CC}${MODERN}30f0a44d43.jpeg` },
-  { icon: Code, image: `${CC}${MODERN}9802d7d127.jpeg` },
-  { icon: GridFour, image: `${CC}${MODERN}42589d16b5.jpeg` },
-  { icon: HardDrives, image: `${CC}${MODERN}3fbc7ceb1d.jpeg` },
-  { icon: Brain, image: `${CC}${MODERN}db5915e486.jpeg` },
+  { icon: Armchair, image: `${CC}${MODERN}30f0a44d43.webp` },
+  { icon: Code, image: `${CC}${MODERN}9802d7d127.webp` },
+  { icon: GridFour, image: `${CC}${MODERN}42589d16b5.webp` },
+  { icon: HardDrives, image: `${CC}${MODERN}3fbc7ceb1d.webp` },
+  { icon: Brain, image: `${CC}${MODERN}db5915e486.webp` },
 ];
 
 const PROCESS_ICONS = [PencilSimple, Rocket, Gear, Sliders, TrendDown];
 const ADVANTAGE_ICONS = [Globe, SlidersHorizontal, ShieldCheck, Cpu, Lifebuoy];
-const ADVANTAGE_IMAGE = `${CC}Leadership_team_reviewing_map_5bf849bbcf.jpeg`;
+const ADVANTAGE_IMAGE = `${CC}Leadership_team_reviewing_map_5bf849bbcf.webp`;
 
 const TECH_VISUALS = [
-  { icon: CloudArrowUp, image: `${CC}${MODERN}0375503d93.jpeg` },
-  { icon: ChartBar, image: `${CC}${MODERN}84801237b1.jpeg` },
-  { icon: HardDrives, image: `${TEL}Network_company_server_corridor_a386952677.jpeg` },
-  { icon: MonitorPlay, image: `${CC}${MODERN}b715a93b98.jpeg` },
+  { icon: CloudArrowUp, image: `${CC}${MODERN}0375503d93.webp` },
+  { icon: ChartBar, image: `${CC}${MODERN}84801237b1.webp` },
+  { icon: HardDrives, image: `${TEL}Network_company_server_corridor_a386952677.webp` },
+  { icon: MonitorPlay, image: `${CC}${MODERN}b715a93b98.webp` },
 ];
 
 const INDUSTRY_GROUPS = [
-  { image: `${CC}${MODERN}726d6a0985.jpeg`, icons: [Buildings, ShieldStar, Train, Heartbeat, Lightning, GraduationCap, Drop] },
-  { image: `${CC}${MODERN}f1c5ecea36.jpeg`, icons: [Bank, Factory, Car, Briefcase, HouseLine, Storefront, Heartbeat] },
+  { image: `${CC}${MODERN}726d6a0985.webp`, icons: [Buildings, ShieldStar, Train, Heartbeat, Lightning, GraduationCap, Drop] },
+  { image: `${CC}${MODERN}f1c5ecea36.webp`, icons: [Bank, Factory, Car, Briefcase, HouseLine, Storefront, Heartbeat] },
 ];
 
 const AUTOPLAY_MS = 7000;
@@ -534,4 +534,14 @@ function CommandControlPage() {
   );
 }
 
-export default CommandControlPage;
+// This page uses layout animations, which need framer-motion's larger
+// domMax feature set. Loading it here keeps it out of the shared bundle.
+function CommandControlPageWithLayoutFeatures() {
+  return (
+    <LazyMotion features={domMax}>
+      <CommandControlPage />
+    </LazyMotion>
+  );
+}
+
+export default CommandControlPageWithLayoutFeatures;

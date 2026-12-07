@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import PageSEO from "../utils/PageSEO";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import HorizontalTimeline from "../components/HorizontalTimeline";
 import VennDiagram2 from "../components/VennDiagram2";
 import EnhancedDimensions from "../components/EnhancedDimensions";

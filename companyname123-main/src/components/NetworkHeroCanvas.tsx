@@ -5,11 +5,8 @@ import {
   useState,
   type RefObject,
 } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslation, useLocale } from "../i18n";
 
-gsap.registerPlugin(ScrollTrigger);
 
 // ─── Design Tokens ────────────────────────────────────────────────────────────
 
@@ -26,6 +23,9 @@ const SEQUENCE_BASE = "/images/hero-sequence";
 // an 800px centre crop (same sharpness, about half the bytes).
 const SEQUENCE_BASE_MOBILE = "/images/hero-sequence-mobile";
 const MOBILE_FRAMES_QUERY = "(max-width: 767px) and (max-aspect-ratio: 3/4)";
+// Matches the index.css rule that collapses the hero to one viewport on small
+// screens. There is nothing to scroll through there, so only frame 1 shows.
+const STATIC_HERO_QUERY = "(max-width: 767px)";
 const SOURCE_CROP_BOTTOM_PX = 50;
 
 // ─── Scroll-animation config ─────────────────────────────────────────────────
@@ -65,12 +65,49 @@ const PARTNERS: Partner[] = [
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
 
-function frameUrl(index1Based: number): string {
+type FrameFormat = "avif" | "webp";
+
+function frameUrl(index1Based: number, format: FrameFormat): string {
   const base =
     typeof window !== "undefined" && window.matchMedia(MOBILE_FRAMES_QUERY).matches
       ? SEQUENCE_BASE_MOBILE
       : SEQUENCE_BASE;
-  return `${base}/scene${String(index1Based).padStart(5, "0")}.webp`;
+  return `${base}/scene${String(index1Based).padStart(5, "0")}.${format}`;
+}
+
+// Frames ship as AVIF (about 26% smaller) with WebP copies for browsers
+// that cannot decode AVIF. Probe once with a 1x1 image.
+const AVIF_PROBE =
+  "data:image/avif;base64,AAAAHGZ0eXBhdmlmAAAAAG1pZjFhdmlmbWlhZgAAANZtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAAA5waXRtAAAAAAABAAAAImlsb2MAAAAAREAAAQABAAAAAAD6AAEAAAAAAAAAFwAAACNpaW5mAAAAAAABAAAAFWluZmUCAAAAAAEAAGF2MDEAAAAAVmlwcnAAAAA4aXBjbwAAAAxhdjFDgSACAAAAABRpc3BlAAAAAAAAAAEAAAABAAAAEHBpeGkAAAAAAwgICAAAABZpcG1hAAAAAAAAAAEAAQOBAgMAAAAfbWRhdBIACgc4AAYQENBpMgoYAAAAQAX172To";
+
+let frameFormatPromise: Promise<FrameFormat> | null = null;
+function detectFrameFormat(): Promise<FrameFormat> {
+  frameFormatPromise ??= new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img.naturalWidth > 0 ? "avif" : "webp");
+    img.onerror = () => resolve("webp");
+    img.src = AVIF_PROBE;
+  });
+  return frameFormatPromise;
+}
+
+// Load order: a coarse pass across the whole sequence first (every 8th
+// frame), then progressively finer passes. Scrolling works early because
+// painting falls back to the nearest loaded frame.
+function staggeredOrder(count: number): number[] {
+  // The last frame joins the first pass so the end state is ready early.
+  const order: number[] = [];
+  const seen = new Set<number>([count - 1]);
+  for (const stride of [8, 4, 2, 1]) {
+    if (stride === 4) order.push(count - 1);
+    for (let i = 0; i < count; i += stride) {
+      if (!seen.has(i)) {
+        seen.add(i);
+        order.push(i);
+      }
+    }
+  }
+  return order;
 }
 
 function drawImageCover(
@@ -200,10 +237,8 @@ export default function NetworkHeroCanvas({
   // ── Helpers ───────────────────────────────────────────────────────────────
 
   const clearHeroCopyTransforms = useCallback(() => {
-    if (heroHeadlinesRef.current)
-      gsap.set(heroHeadlinesRef.current, { clearProps: "transform" });
-    if (trustedBannerRef.current)
-      gsap.set(trustedBannerRef.current, { clearProps: "transform" });
+    heroHeadlinesRef.current?.style.removeProperty("transform");
+    trustedBannerRef.current?.style.removeProperty("transform");
   }, []);
 
   const measureViewport = useCallback(() => {
@@ -305,25 +340,20 @@ export default function NetworkHeroCanvas({
     const p = Math.min(1, Math.max(0, scrollProgress));
     const t = Math.min(1, Math.max(0, p / HERO_TITLE_MOTION_END));
     const ease = 1 - (1 - t) * (1 - t);
-    const scale = gsap.utils.interpolate(1, HERO_TITLE_SCALE_MAX, ease);
-    const y = -gsap.utils.interpolate(0, HERO_COPY_Y_MAX, ease);
+    const scale = 1 + (HERO_TITLE_SCALE_MAX - 1) * ease;
+    const y = -HERO_COPY_Y_MAX * ease;
 
-    if (heroHeadlinesRef.current) {
-      gsap.set(heroHeadlinesRef.current, {
-        opacity: 1,
-        scale,
-        y,
-        transformOrigin: "50% 100%",
-        force3D: true,
-      });
+    const headlines = heroHeadlinesRef.current;
+    if (headlines) {
+      headlines.style.opacity = "1";
+      headlines.style.transformOrigin = "50% 100%";
+      headlines.style.transform = `translate3d(0px, ${y}px, 0px) scale(${scale})`;
     }
-    if (trustedBannerRef.current) {
-      gsap.set(trustedBannerRef.current, {
-        opacity: 1,
-        visibility: "visible",
-        y,
-        force3D: true,
-      });
+    const banner = trustedBannerRef.current;
+    if (banner) {
+      banner.style.opacity = "1";
+      banner.style.visibility = "visible";
+      banner.style.transform = `translate3d(0px, ${y}px, 0px)`;
     }
   }, []);
 
@@ -368,26 +398,42 @@ export default function NetworkHeroCanvas({
         try { warmCtx.drawImage(img, 0, 0, 1, 1); } catch { /* ignore */ }
       }
 
-      if (loadCountRef.current === MIN_LOADED_COUNT) {
+      if (!canPaintRef.current && loadCountRef.current >= required) {
         canPaintRef.current = true;
         setLoadPhase((prev) => (prev === "error" ? prev : "interactive"));
-        requestAnimationFrame(() => ScrollTrigger.refresh());
+      } else if (canPaintRef.current) {
+        // A newly loaded frame may be closer to the current scroll position
+        // than the stand-in frame painted so far.
+        schedulePaint(Math.max(lastFrameRef.current, 0));
       }
     };
 
+    // Small screens show a static first frame (see STATIC_HERO_QUERY), so
+    // they load just that one; the rest loads if the screen widens later.
+    const staticMq = window.matchMedia(STATIC_HERO_QUERY);
+    let required = staticMq.matches ? 1 : MIN_LOADED_COUNT;
+    let scheduled = 0;
     let settled = 0;
     const bumpSettled = () => {
       settled += 1;
       if (cancelled) return;
-      if (settled >= FRAME_COUNT && loadCountRef.current < MIN_LOADED_COUNT)
+      if (settled >= scheduled && loadCountRef.current < required)
         setLoadPhase("error");
-      if (settled === FRAME_COUNT)
-        requestAnimationFrame(() => ScrollTrigger.refresh());
     };
 
-    const tasks = Array.from({ length: FRAME_COUNT }, (_, i) => async () => {
+    let format: FrameFormat = "webp";
+    const loadFrame = async (i: number) => {
       try {
-        const img = await loadImage(frameUrl(i + 1));
+        return await loadImage(frameUrl(i + 1, format));
+      } catch (err) {
+        if (format === "webp") throw err;
+        return loadImage(frameUrl(i + 1, "webp"));
+      }
+    };
+
+    const makeTask = (i: number) => async () => {
+      try {
+        const img = await loadFrame(i);
         if (!cancelled) {
           slots[i] = img;
           onOneLoaded(img);
@@ -395,23 +441,50 @@ export default function NetworkHeroCanvas({
       } finally {
         bumpSettled();
       }
-    });
+    };
+
+    const load = (indices: number[]) => {
+      scheduled += indices.length;
+      runConcurrent(indices.map(makeTask), 4);
+    };
+
+    let ready = false;
+    let fullLoadStarted = false;
+    // Frame 1 is fetched again here: on portrait phones it came from the
+    // mobile crop set, which no longer applies once the screen is wider.
+    const loadAll = () => {
+      if (fullLoadStarted) return;
+      fullLoadStarted = true;
+      required = MIN_LOADED_COUNT;
+      load(staggeredOrder(FRAME_COUNT));
+    };
+    const onStaticChange = (e: MediaQueryListEvent) => {
+      if (!e.matches && ready && !cancelled) loadAll();
+    };
+    staticMq.addEventListener("change", onStaticChange);
 
     // Delay frame loading by 2 s so the LCP hero image (above the fold)
     // gets bandwidth priority during the critical load window.
     const timer = setTimeout(() => {
-      if (!cancelled) runConcurrent(tasks, 4);
+      detectFrameFormat().then((f) => {
+        format = f;
+        ready = true;
+        if (cancelled) return;
+        if (staticMq.matches) load([0]);
+        else loadAll();
+      });
     }, 2000);
 
     return () => {
       clearTimeout(timer);
+      staticMq.removeEventListener("change", onStaticChange);
       cancelled = true;
       canPaintRef.current = false;
       imagesRef.current = new Array<HTMLImageElement | undefined>(
         FRAME_COUNT,
       ).fill(undefined);
     };
-  }, []);
+  }, [schedulePaint]);
 
   // ── Scroll trigger ────────────────────────────────────────────────────────
 
@@ -424,61 +497,74 @@ export default function NetworkHeroCanvas({
     // Sync canvas dimensions once at mount so paints have valid cached dims
     syncCanvasSize();
 
-    const toggleSnap = (active: boolean) => {
-      if (!scroller) return;
-      scroller.classList.toggle("network-hero-snap-off", active);
-      if (!active) requestAnimationFrame(() => ScrollTrigger.refresh());
+    // Scroll progress through the track: 0 when its top reaches the top of
+    // the viewport, 1 when its bottom reaches the bottom.
+    // The snap container only scrolls on wider screens (md:overflow-y-scroll);
+    // on phones the window scrolls. Follow whichever one actually scrolls.
+    const containerScrolls = () =>
+      !!scroller &&
+      scroller.scrollHeight > scroller.clientHeight + 1 &&
+      /(auto|scroll)/.test(getComputedStyle(scroller).overflowY);
+
+    const getProgress = () => {
+      const inContainer = containerScrolls();
+      const rect = track.getBoundingClientRect();
+      const viewTop = inContainer ? scroller!.getBoundingClientRect().top : 0;
+      const viewH = inContainer ? scroller!.clientHeight : window.innerHeight;
+      const distance = rect.height - viewH;
+      // No scroll range (small screens collapse the section): stay on frame 1.
+      if (distance <= 0) return 0;
+      return Math.min(1, Math.max(0, (viewTop - rect.top) / distance));
     };
 
-    const stConfig: ScrollTrigger.Vars = {
-      id: "network-hero-canvas-st",
-      trigger: track,
-      start: "top top",
-      end: "bottom bottom",
-      // scrub: true (instant) keeps the canvas frame perfectly synced with
-      // scroll position. scrub: 1 introduced a 1s smoothing tail that made
-      // the canvas feel laggy on first scroll.
-      scrub: true,
-      invalidateOnRefresh: true,
-      onUpdate: (self) => drawFrame(self.progress),
-      onToggle: (self) => toggleSnap(self.isActive),
-      onRefresh: () => {
-        clearHeroCopyTransforms();
-        syncCanvasSize();
-        requestAnimationFrame(() => {
-          const st = ScrollTrigger.getById("network-hero-canvas-st");
-          if (st) drawFrame(st.progress);
-        });
-      },
+    // While the track is being scrolled through, scroll-snap is turned off
+    // so it does not fight the frame sequence.
+    let active = false;
+    const toggleSnap = (next: boolean) => {
+      if (next === active) return;
+      active = next;
+      scroller?.classList.toggle("network-hero-snap-off", next);
     };
-    if (scroller) stConfig.scroller = scroller;
 
-    const st = ScrollTrigger.create(stConfig);
-    if (scroller && st.isActive) toggleSnap(true);
-    drawFrame(st.progress);
+    const update = () => {
+      const p = getProgress();
+      toggleSnap(p > 0 && p < 1);
+      drawFrame(p);
+    };
 
-    // Debounced resize — mobile browsers fire many resize events as the
-    // address bar shows/hides; refreshing ScrollTrigger on each is expensive.
+    let scrollRaf = 0;
+    const onScroll = () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        update();
+      });
+    };
+    scroller?.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update();
+
+    // Debounced resize: mobile browsers fire many resize events as the
+    // address bar shows and hides.
     let resizeTimer: ReturnType<typeof setTimeout> | null = null;
     const onResize = () => {
       if (resizeTimer) clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        ScrollTrigger.refresh();
         clearHeroCopyTransforms();
         resizeAndRedraw();
-        drawFrame(st.progress);
+        update();
       }, 120);
     };
     window.addEventListener("resize", onResize);
-    requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-      drawFrame(st.progress);
-    });
+    const firstRaf = requestAnimationFrame(update);
 
     return () => {
       if (resizeTimer) clearTimeout(resizeTimer);
+      cancelAnimationFrame(firstRaf);
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scroller?.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
-      st.kill();
       scroller?.classList.remove("network-hero-snap-off");
       clearHeroCopyTransforms();
     };

@@ -62,8 +62,6 @@ export default defineConfig(({ mode }) => ({
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom'],
-          'animation-vendor': ['framer-motion'],
-          'gsap-vendor': ['gsap'],
         },
       },
     },
