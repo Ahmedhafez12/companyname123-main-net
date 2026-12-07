@@ -20,13 +20,13 @@ import { C, EASE, pad, reveal } from '../components/solutions/solutionKitUtils';
 const PARTNERS = [
   { name: 'Avaya', logo: '/assets/avaya_red_logo_600x300.jpg', url: 'https://www.avaya.com/' },
   { name: 'Cambium Networks', logo: '/assets/Cambium-Networks-Logo.png', url: 'https://www.cambiumnetworks.com/' },
-  { name: '3CX', logo: 'https://upload.wikimedia.org/wikipedia/commons/c/c9/3CX_logo.svg', url: 'https://www.3cx.com/' },
-  { name: 'Patton', logo: 'https://tritech.co.il/wp-content/uploads/2018/04/formation-patton-1.png', url: 'https://www.patton.com/' },
+  { name: '3CX', logo: '/assets/logos/3cx.svg', url: 'https://www.3cx.com/' },
+  { name: 'Patton', logo: '/assets/logos/patton.png', url: 'https://www.patton.com/' },
   { name: 'Kerpen', logo: 'https://www.secomp.nl/thumbor/OrDiZJB3a2ytXjNkifZBsqPip3A=/filters:cachevalid(2022-11-18T15:16:15.230772):strip_icc():strip_exif()/cms_secde/cms/ueber_uns/markenwelt/kerpen_datacom/kerpen-datacom.png', url: 'https://kerpen-data.com/en/' },
   { name: 'M5 Technologies', logo: 'https://documentation.media5corp.com/download/attachments/524289/atl.site.logo?version=7&modificationDate=1771424618039&api=v2', url: 'https://www.m5technologies.com/' },
-  { name: 'Ip Tech', logo: 'https://iptechlabs.com/wp-content/uploads/BrandingGraphicsLogos/IPTL_Logo_Transparent_PNG.png', url: 'https://iptechlabs.com/' },
-  { name: 'J&R Technology', logo: 'https://www.jrtelephone.com/uploads/7137/logo.png', url: 'https://www.jrtelephone.com/' },
-  { name: 'FORA', logo: 'https://cdn.shopify.com/s/files/1/0510/8655/7362/files/FORA_Logo_e69f5314-5a32-440e-9f1b-a3d2f9676bb1.png', url: 'https://foracare.com/' },
+  { name: 'Ip Tech', logo: '/assets/logos/iptechlabs.png', url: 'https://iptechlabs.com/' },
+  { name: 'J&R Technology', logo: '/assets/logos/jr-telephone.webp', url: 'https://www.jrtelephone.com/' },
+  { name: 'FORA', logo: '/assets/logos/fora.png', url: 'https://foracare.com/' },
 ];
 
 const VALUE_ICONS = [ArrowsLeftRight, Package, ChartLineUp, Rocket, TrendUp];

@@ -62,13 +62,15 @@ export default defineConfig(({ mode }) => ({
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom'],
-          'three-vendor': ['three', '@react-three/fiber', '@react-three/drei'],
           'animation-vendor': ['framer-motion'],
           'gsap-vendor': ['gsap'],
           'styled-vendor': ['styled-components'],
         },
       },
     },
+    // Hashed build output goes to /static/ (cached for a year in
+    // netlify.toml), separate from the unhashed images in public/assets/.
+    assetsDir: 'static',
     chunkSizeWarningLimit: 1000,
     cssCodeSplit: true,
     sourcemap: false,
@@ -78,11 +80,6 @@ export default defineConfig(({ mode }) => ({
         drop_console: true,
         drop_debugger: true,
       },
-    },
-  },
-  server: {
-    headers: {
-      'Cache-Control': 'public, max-age=31536000',
     },
   },
 }));

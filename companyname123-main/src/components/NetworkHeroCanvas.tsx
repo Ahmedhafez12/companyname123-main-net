@@ -22,6 +22,10 @@ const COLOR_SKY = "#44C8F5";
 const FRAME_COUNT = 50;
 const MIN_LOADED_COUNT = Math.ceil(FRAME_COUNT * 0.2);
 const SEQUENCE_BASE = "/images/hero-sequence";
+// Portrait phones only ever see the middle of each 1920px frame, so they load
+// an 800px centre crop (same sharpness, about half the bytes).
+const SEQUENCE_BASE_MOBILE = "/images/hero-sequence-mobile";
+const MOBILE_FRAMES_QUERY = "(max-width: 767px) and (max-aspect-ratio: 3/4)";
 const SOURCE_CROP_BOTTOM_PX = 50;
 
 // ─── Scroll-animation config ─────────────────────────────────────────────────
@@ -38,23 +42,23 @@ type Partner = { name: string; src: string };
 const PARTNERS: Partner[] = [
   {
     name: "Saudi Ministry of Defense",
-    src: "https://upload.wikimedia.org/wikipedia/ar/d/d7/Saudi_Ministry_of_Defense_Logo.svg",
+    src: "/assets/logos/saudi-ministry-of-defense.svg",
   },
   {
     name: "STC",
-    src: "https://upload.wikimedia.org/wikipedia/commons/e/e3/STC-01.svg",
+    src: "/assets/logos/stc.svg",
   },
   {
     name: "HP",
-    src: "https://upload.wikimedia.org/wikipedia/commons/4/46/Hewlett_Packard_Enterprise_logo.svg",
+    src: "/assets/logos/hpe.svg",
   },
   {
     name: "Microsoft",
-    src: "https://uhf.microsoft.com/images/microsoft/RE1Mu3b.png",
+    src: "/assets/logos/microsoft.png",
   },
   {
     name: "IBM",
-    src: "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg",
+    src: "/assets/logos/ibm.svg",
   },
   { name: "Oracle", src: "/assets/oracle-logo.svg" },
 ];
@@ -62,7 +66,11 @@ const PARTNERS: Partner[] = [
 // ─── Utilities ────────────────────────────────────────────────────────────────
 
 function frameUrl(index1Based: number): string {
-  return `${SEQUENCE_BASE}/scene${String(index1Based).padStart(5, "0")}.webp`;
+  const base =
+    typeof window !== "undefined" && window.matchMedia(MOBILE_FRAMES_QUERY).matches
+      ? SEQUENCE_BASE_MOBILE
+      : SEQUENCE_BASE;
+  return `${base}/scene${String(index1Based).padStart(5, "0")}.webp`;
 }
 
 function drawImageCover(
