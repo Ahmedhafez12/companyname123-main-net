@@ -176,12 +176,12 @@ function Portfolio() {
                 aria-selected={active}
                 onClick={() => setFilter(f.key)}
                 className={`relative inline-flex items-center gap-2 rounded-full px-5 py-2.5 min-h-0 font-sans text-sm font-semibold border transition-colors ${
-                  active ? 'border-transparent text-white' : 'border-white/15 text-white/70 hover:text-white hover:border-white/30'
+                  active ? 'border-transparent text-[#002C3D]' : 'border-white/15 text-white/70 hover:text-white hover:border-white/30'
                 }`}
               >
                 {active && <motion.span layoutId="customer-filter" className="absolute inset-0 rounded-full" style={{ background: C.cta }} transition={{ duration: 0.4, ease: EASE }} />}
                 <span className="relative">{f.label}</span>
-                <span className={`relative text-xs tabular-nums ${active ? 'text-white/85' : 'text-white/40'}`}>{pad(f.count)}</span>
+                <span className={`relative text-xs tabular-nums ${active ? 'text-[#002C3D]/80' : 'text-white/40'}`}>{pad(f.count)}</span>
               </button>
             );
           })}

@@ -40,6 +40,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
                 <Link
                   to={item.path}
                   className="hover:text-white transition-colors duration-200 flex items-center gap-1"
+                  aria-label={isHome ? item.name : undefined}
                 >
                   {isHome && <House weight="regular" size={14} />}
                   <span>{isHome ? '' : item.name}</span>

@@ -216,6 +216,7 @@ const WhiteBgNavbar: React.FC<WhiteBgNavbarProps> = ({ basePath }) => {
           >
             <Link
               to={localePath("/")}
+              aria-label="Hajz Telecom Co. Ltd. – Home"
               style={{
                 padding: "0.1875rem 0",
                 display: "flex",

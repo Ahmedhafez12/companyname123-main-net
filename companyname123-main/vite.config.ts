@@ -58,6 +58,79 @@ function preloadMainFonts(): Plugin {
   };
 }
 
+// Build-only: start downloading the current route's page chunk (and its
+// language and navbar) right away, in parallel with React, instead of only
+// after the app has started. A tiny inline script picks the files for the
+// URL being opened, so other pages download nothing extra.
+function preloadRouteChunks(): Plugin {
+  const pages: Record<string, string> = {
+    '/': 'src/pages/HomePage.tsx',
+    '/about': 'src/pages/AboutPage.tsx',
+    '/about/overview': 'src/pages/AboutUsPage.tsx',
+    '/what-we-do/command-control': 'src/pages/CommandControlPage.tsx',
+    '/what-we-do/telecommunications': 'src/pages/TelecommunicationsPage.tsx',
+    '/customers': 'src/pages/CustomersPage.tsx',
+    '/partners': 'src/pages/PartnersPage.tsx',
+    '/contact': 'src/pages/ContactPage.tsx',
+    '/privacy': 'src/pages/PrivacyPage.tsx',
+    '/terms': 'src/pages/TermsPage.tsx',
+    '/sitemap': 'src/pages/SitemapPage.tsx',
+  };
+  const extra = {
+    en: 'src/i18n/translations/en.ts',
+    ar: 'src/i18n/translations/ar.ts',
+    dark: 'src/components/Navbar.tsx',
+    light: 'src/components/WhiteBgNavbar.tsx',
+    form: 'src/components/StickyContactForm.tsx',
+  };
+  return {
+    name: 'preload-route-chunks',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        const bundle = ctx.bundle ?? {};
+        const chunks = Object.values(bundle).filter((c) => c.type === 'chunk');
+        const entry = chunks.find((c) => c.isEntry);
+        if (!entry) return [];
+        // Files the entry already loads on its own.
+        const base = new Set<string>();
+        const walk = (file: string, into: Set<string>) => {
+          if (into.has(file)) return;
+          into.add(file);
+          const c = bundle[file];
+          if (c?.type === 'chunk') c.imports.forEach((f) => walk(f, into));
+        };
+        walk(entry.fileName, base);
+        const filesFor = (src: string) => {
+          const chunk = chunks.find((c) => c.facadeModuleId?.replace(/\\/g, '/').endsWith(src));
+          if (!chunk) throw new Error(`preload-route-chunks: no chunk for ${src}`);
+          const files = new Set<string>();
+          walk(chunk.fileName, files);
+          const out: string[] = [];
+          for (const f of files) {
+            if (base.has(f)) continue;
+            out.push(f);
+            const css = (bundle[f] as { viteMetadata?: { importedCss: Set<string> } }).viteMetadata?.importedCss;
+            css?.forEach((c) => out.push(c));
+          }
+          return out;
+        };
+        const routes = Object.fromEntries(Object.entries(pages).map(([p, src]) => [p, filesFor(src)]));
+        const more = Object.fromEntries(Object.entries(extra).map(([k, src]) => [k, filesFor(src)]));
+        const code =
+          `(function(){var R=${JSON.stringify(routes)},X=${JSON.stringify(more)};` +
+          `var p=location.pathname.replace(/\\/+$/,'')||'/',ar=/^\\/ar(\\/|$)/.test(p),b=ar?(p.slice(3)||'/'):p;` +
+          `if(!R[b])return;var l=R[b].concat(ar?X.ar:X.en,b==='/'||b==='/about/overview'?X.dark:X.light,X.form),s={};` +
+          `l.forEach(function(f){if(s[f])return;s[f]=1;var e=document.createElement('link');` +
+          `if(/\\.css$/.test(f)){e.rel='preload';e.as='style'}else{e.rel='modulepreload'}e.crossOrigin='';` +
+          `e.href='/'+f;document.head.appendChild(e)})})();`;
+        return [{ tag: 'script', children: code, injectTo: 'head' as const }];
+      },
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   resolve: {
@@ -70,6 +143,7 @@ export default defineConfig(({ mode }) => ({
     react(),
     netlifyFunctionsDev(loadEnv(mode, process.cwd(), '')),
     preloadMainFonts(),
+    preloadRouteChunks(),
     // Bundle treemap (stats.html) only for `npm run analyze`.
     // Netlify compresses responses itself and images are pre-optimized with
     // `npm run optimize-images`, so no compression/image plugins run here.
@@ -84,8 +158,8 @@ export default defineConfig(({ mode }) => ({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
+        manualChunks(id) {
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react-vendor';
         },
       },
     },

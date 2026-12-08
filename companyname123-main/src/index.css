@@ -2,23 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Frutiger LT Arabic — place .woff2/.woff files in /public/fonts/ */
-@font-face {
-  font-family: "Frutiger LT Arabic";
-  src: url("/fonts/FrutigerLTArabic-Regular.woff2") format("woff2"),
-       url("/fonts/FrutigerLTArabic-Regular.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Frutiger LT Arabic";
-  src: url("/fonts/FrutigerLTArabic-Bold.woff2") format("woff2"),
-       url("/fonts/FrutigerLTArabic-Bold.woff") format("woff");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+/* "Frutiger LT Arabic" (in the Arabic font stacks below) is used only if it is
+   installed on the device; the site itself ships IBM Plex Sans Arabic. */
 
 @layer base {
   :root {

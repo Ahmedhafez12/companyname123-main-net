@@ -91,7 +91,7 @@ function Orbit() {
 
       {/* hub */}
       <div className="absolute inset-[36%] rounded-full flex items-center justify-center border border-white/15" style={{ background: `radial-gradient(circle at 30% 30%, ${C.primary}, ${C.bg})`, boxShadow: `0 0 0 10px ${C.bg}66, 0 0 60px ${C.secondary}55` }}>
-        <img src="/assets/hajz-navbar-logo.webp" alt="HTC" className="w-[78%] h-auto" />
+        <img src="/assets/hajz-navbar-logo.webp" alt="HTC" width={512} height={227} className="w-[78%] h-auto" />
       </div>
     </div>
   );
@@ -279,7 +279,7 @@ function ValueSection() {
                 {PARTNERS.slice(0, 5).map((p) => (
                   <LogoPlate key={p.name} name={p.name} logo={p.logo} className="w-12 h-12 rounded-full ring-2 ring-[#002C3D]" imgClassName="max-h-[45%] max-w-[70%]" />
                 ))}
-                <span className="w-12 h-12 rounded-full ring-2 ring-[#002C3D] flex items-center justify-center font-sans text-sm font-bold text-white" style={{ background: C.cta }}>
+                <span className="w-12 h-12 rounded-full ring-2 ring-[#002C3D] flex items-center justify-center font-sans text-sm font-bold text-[#002C3D]" style={{ background: C.cta }}>
                   +{PARTNERS.length - 5}
                 </span>
               </div>

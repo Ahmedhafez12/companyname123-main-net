@@ -94,7 +94,7 @@ function ChannelCard({
             href={href}
             target={href.startsWith('http') ? '_blank' : undefined}
             rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 min-h-0 font-sans text-xs font-semibold text-white transition-all duration-300 hover:brightness-110"
+            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 min-h-0 font-sans text-xs font-semibold transition-all duration-300 hover:brightness-110 ${accent === C.cta ? 'text-[#002C3D]' : 'text-white'}`}
             style={{ background: accent === C.cta ? C.cta : `${accent}33`, border: `1px solid ${accent}66` }}
           >
             {label}
@@ -441,7 +441,7 @@ function ContactPage() {
                                 onClick={() => setField('subject', value)}
                                 className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 min-h-0 font-body text-sm border transition-all duration-300 ${
                                   selected
-                                    ? 'text-white border-transparent shadow-[0_8px_24px_-8px_rgba(166,206,57,0.6)]'
+                                    ? 'text-[#002C3D] font-medium border-transparent shadow-[0_8px_24px_-8px_rgba(166,206,57,0.6)]'
                                     : `text-white/70 bg-white/[0.04] hover:text-white hover:border-white/30 ${errors.subject ? 'border-red-400/60' : 'border-white/15'}`
                                 }`}
                                 style={selected ? { background: C.cta } : undefined}
