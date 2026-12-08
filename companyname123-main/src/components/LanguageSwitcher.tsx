@@ -14,7 +14,7 @@ export default function LanguageSwitcher({ className = '' }: LanguageSwitcherPro
       type="button"
       onClick={switchLocale}
       className={`text-sm font-medium transition-colors duration-200 ${className}`}
-      aria-label="Switch language"
+      aria-label={`${t.langSwitch.label} – switch language`}
     >
       {t.langSwitch.label}
     </button>

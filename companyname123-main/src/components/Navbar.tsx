@@ -212,7 +212,7 @@ function Navbar() {
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
-            <LanguageSwitcher className="text-white/60 hover:text-white text-xs sm:text-sm font-medium tracking-wide transition-colors duration-300" />
+            <LanguageSwitcher className="text-white/85 hover:text-white text-xs sm:text-sm font-medium tracking-wide transition-colors duration-300" />
             <button
               type="button"
               className="flex h-9 w-9 sm:h-10 sm:w-10 md:h-[3.9rem] md:w-[3.9rem] shrink-0 items-center justify-center rounded-lg text-current transition-colors hover:bg-white/10"
@@ -345,7 +345,7 @@ function Navbar() {
                             ))}
                           </div>
                           <div className="flex items-center gap-6">
-                            <LanguageSwitcher className="text-white/60 hover:text-white" />
+                            <LanguageSwitcher className="text-white/85 hover:text-white" />
                           </div>
                         </div>
                       </motion.div>
@@ -627,7 +627,7 @@ function Navbar() {
                       </Link>
                     ))}
                     <span className="h-4 w-px bg-white/20" aria-hidden />
-                    <LanguageSwitcher className="text-white/60 hover:text-white" />
+                    <LanguageSwitcher className="text-white/85 hover:text-white" />
                   </div>
                 </div>
 

@@ -50,6 +50,7 @@ export default function EnhancedDimensions() {
                 }
               }}
               aria-pressed={selectedDimension === index}
+              aria-label={dim.name}
             >
               {dim.icon}
             </div>

@@ -401,7 +401,7 @@ function Industries() {
                   aria-selected={i === group}
                   onClick={() => setGroup(i)}
                   className="relative flex-1 sm:flex-none rounded-xl sm:rounded-full px-3 sm:px-5 py-2.5 min-h-0 font-sans text-xs xs:text-sm font-semibold leading-tight text-center transition-colors"
-                  style={{ color: i === group ? '#fff' : 'rgba(255,255,255,0.65)' }}
+                  style={{ color: i === group ? '#002C3D' : 'rgba(255,255,255,0.65)' }}
                 >
                   {i === group && (
                     <motion.span layoutId="industry-pill" className="absolute inset-0 rounded-xl sm:rounded-full" style={{ background: C.cta }} transition={{ duration: 0.4, ease: EASE }} />

@@ -123,7 +123,7 @@ const Footer: React.FC = () => {
           className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 sm:gap-10 mb-14 sm:mb-16"
         >
           <div className="flex flex-col gap-4 max-w-sm">
-            <Link to={localePath("/")} className="inline-block self-start" aria-label="Hajz Telecommunication home">
+            <Link to={localePath("/")} className="inline-block self-start" aria-label="Hajz Telecom Co. Ltd. – Home">
               <Logo
                 className="h-12 sm:h-14 w-auto max-w-[min(100%,240px)]"
                 textColorOverride="#ECF0F1"
@@ -229,7 +229,7 @@ const Footer: React.FC = () => {
               &copy; {currentYear} {t.footer.copyright}
             </p>
 
-            <LanguageSwitcher className="text-white/30 hover:text-white/60 text-xs transition-colors duration-300" />
+            <LanguageSwitcher className="text-white/60 hover:text-white/90 text-xs transition-colors duration-300" />
           </motion.div>
         </div>
       </div>
