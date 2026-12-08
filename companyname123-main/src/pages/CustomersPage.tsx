@@ -23,15 +23,15 @@ type Sector = 'telecom' | 'finance' | 'technology';
 const CUSTOMERS: { name: string; logo: string; sector: Sector }[] = [
   { name: 'STC', logo: '/assets/logos/stc.svg', sector: 'telecom' },
   { name: 'BT', logo: '/assets/logos/bt.svg', sector: 'telecom' },
-  { name: 'Ericsson', logo: '/assets/logos/ericsson.png', sector: 'telecom' },
+  { name: 'Ericsson', logo: '/assets/logos/ericsson.webp', sector: 'telecom' },
   { name: 'Nokia', logo: '/assets/logos/nokia.svg', sector: 'telecom' },
-  { name: 'Microsoft', logo: '/assets/logos/microsoft.png', sector: 'technology' },
+  { name: 'Microsoft', logo: '/assets/logos/microsoft.webp', sector: 'technology' },
   { name: 'IBM', logo: '/assets/logos/ibm.svg', sector: 'technology' },
-  { name: 'HP', logo: '/assets/logos/hp.png', sector: 'technology' },
+  { name: 'HP', logo: '/assets/logos/hp.webp', sector: 'technology' },
   { name: 'Oracle', logo: '/assets/oracle-logo.svg', sector: 'technology' },
   { name: 'Xerox', logo: '/assets/logos/xerox.svg', sector: 'technology' },
   { name: 'Citibank', logo: '/assets/logos/citi.svg', sector: 'finance' },
-  { name: 'Goldman Sachs', logo: '/assets/logos/goldman-sachs.png', sector: 'finance' },
+  { name: 'Goldman Sachs', logo: '/assets/logos/goldman-sachs.webp', sector: 'finance' },
   { name: 'JP Morgan', logo: '/assets/logos/jpmorgan.svg', sector: 'finance' },
 ];
 

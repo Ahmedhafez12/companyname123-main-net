@@ -17,10 +17,11 @@ const COLOR_SKY = "#44C8F5";
 // ─── Sequence config ─────────────────────────────────────────────────────────
 
 const FRAME_COUNT = 50;
-const MIN_LOADED_COUNT = Math.ceil(FRAME_COUNT * 0.2);
 const SEQUENCE_BASE = "/images/hero-sequence";
 // Portrait phones only ever see the middle of each 1920px frame, so they load
 // an 800px centre crop (same sharpness, about half the bytes).
+// Portrait-phone crop of frame 1. Only frame 1 exists here: these screens
+// fall under STATIC_HERO_QUERY, where the hero never scrubs through frames.
 const SEQUENCE_BASE_MOBILE = "/images/hero-sequence-mobile";
 const MOBILE_FRAMES_QUERY = "(max-width: 767px) and (max-aspect-ratio: 3/4)";
 // Matches the index.css rule that collapses the hero to one viewport on small
@@ -37,30 +38,42 @@ const NAV_CLEARANCE = "pt-16 sm:pt-20";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-type Partner = { name: string; src: string };
+// width/height are each logo's real proportions, so the strip reserves the
+// right space before the images load and does not reflow (layout shift).
+type Partner = { name: string; src: string; width: number; height: number };
 
 const PARTNERS: Partner[] = [
   {
     name: "Saudi Ministry of Defense",
     src: "/assets/logos/saudi-ministry-of-defense.svg",
+    width: 290,
+    height: 300,
   },
   {
     name: "STC",
     src: "/assets/logos/stc.svg",
+    width: 1000,
+    height: 500,
   },
   {
     name: "HP",
     src: "/assets/logos/hpe.svg",
+    width: 424,
+    height: 177,
   },
   {
     name: "Microsoft",
-    src: "/assets/logos/microsoft.png",
+    src: "/assets/logos/microsoft.webp",
+    width: 216,
+    height: 46,
   },
   {
     name: "IBM",
     src: "/assets/logos/ibm.svg",
+    width: 1075,
+    height: 401,
   },
-  { name: "Oracle", src: "/assets/oracle-logo.svg" },
+  { name: "Oracle", src: "/assets/oracle-logo.svg", width: 136, height: 18 },
 ];
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
@@ -126,10 +139,11 @@ function drawImageCover(
   ctx.drawImage(img, 0, 0, iw, sh, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
 }
 
-function loadImage(src: string): Promise<HTMLImageElement> {
+function loadImage(src: string, highPriority = false): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.decoding = "async";
+    if (highPriority) img.fetchPriority = "high";
     img.onload = () => {
       // Decode off main-thread when supported, then resolve
       if (typeof img.decode === "function") {
@@ -398,7 +412,9 @@ export default function NetworkHeroCanvas({
         try { warmCtx.drawImage(img, 0, 0, 1, 1); } catch { /* ignore */ }
       }
 
-      if (!canPaintRef.current && loadCountRef.current >= required) {
+      if (!canPaintRef.current) {
+        // The first frame is enough to paint; later frames fill in as they
+        // arrive (painting falls back to the nearest loaded frame).
         canPaintRef.current = true;
         setLoadPhase((prev) => (prev === "error" ? prev : "interactive"));
       } else if (canPaintRef.current) {
@@ -411,23 +427,23 @@ export default function NetworkHeroCanvas({
     // Small screens show a static first frame (see STATIC_HERO_QUERY), so
     // they load just that one; the rest loads if the screen widens later.
     const staticMq = window.matchMedia(STATIC_HERO_QUERY);
-    let required = staticMq.matches ? 1 : MIN_LOADED_COUNT;
     let scheduled = 0;
     let settled = 0;
     const bumpSettled = () => {
       settled += 1;
       if (cancelled) return;
-      if (settled >= scheduled && loadCountRef.current < required)
+      if (settled >= scheduled && loadCountRef.current === 0)
         setLoadPhase("error");
     };
 
     let format: FrameFormat = "webp";
     const loadFrame = async (i: number) => {
+      const first = i === 0;
       try {
-        return await loadImage(frameUrl(i + 1, format));
+        return await loadImage(frameUrl(i + 1, format), first);
       } catch (err) {
         if (format === "webp") throw err;
-        return loadImage(frameUrl(i + 1, "webp"));
+        return loadImage(frameUrl(i + 1, "webp"), first);
       }
     };
 
@@ -445,39 +461,44 @@ export default function NetworkHeroCanvas({
 
     const load = (indices: number[]) => {
       scheduled += indices.length;
-      runConcurrent(indices.map(makeTask), 4);
+      return runConcurrent(indices.map(makeTask), 4);
     };
 
     let ready = false;
-    let fullLoadStarted = false;
-    // Frame 1 is fetched again here: on portrait phones it came from the
-    // mobile crop set, which no longer applies once the screen is wider.
-    const loadAll = () => {
-      if (fullLoadStarted) return;
-      fullLoadStarted = true;
-      required = MIN_LOADED_COUNT;
-      load(staggeredOrder(FRAME_COUNT));
+    let restStarted = false;
+    const loadRest = (includeFirst: boolean) => {
+      if (restStarted || cancelled) return;
+      restStarted = true;
+      load(staggeredOrder(FRAME_COUNT).filter((i) => includeFirst || i !== 0));
     };
+    // If the screen widens past the static-hero breakpoint, load the sequence.
+    // Frame 1 is fetched again: on portrait phones it came from the mobile
+    // crop set, which no longer applies.
     const onStaticChange = (e: MediaQueryListEvent) => {
-      if (!e.matches && ready && !cancelled) loadAll();
+      if (!e.matches && ready) loadRest(true);
     };
     staticMq.addEventListener("change", onStaticChange);
 
-    // Delay frame loading by 2 s so the LCP hero image (above the fold)
-    // gets bandwidth priority during the critical load window.
-    const timer = setTimeout(() => {
-      detectFrameFormat().then((f) => {
-        format = f;
-        ready = true;
+    const onPageLoad = () => {
+      if (!staticMq.matches) loadRest(false);
+    };
+
+    // Frame 1 loads right away (it is the hero background). The other 49
+    // wait for the page's own load to finish so they don't compete with it.
+    detectFrameFormat().then((f) => {
+      format = f;
+      ready = true;
+      if (cancelled) return;
+      load([0]).then(() => {
         if (cancelled) return;
-        if (staticMq.matches) load([0]);
-        else loadAll();
+        if (document.readyState === "complete") onPageLoad();
+        else window.addEventListener("load", onPageLoad, { once: true });
       });
-    }, 2000);
+    });
 
     return () => {
-      clearTimeout(timer);
       staticMq.removeEventListener("change", onStaticChange);
+      window.removeEventListener("load", onPageLoad);
       cancelled = true;
       canPaintRef.current = false;
       imagesRef.current = new Array<HTMLImageElement | undefined>(
@@ -599,7 +620,12 @@ export default function NetworkHeroCanvas({
           className="pointer-events-none absolute inset-0 z-0"
           aria-hidden
         >
-          <canvas ref={canvasRef} className="block h-full w-full" aria-hidden />
+          <canvas
+            ref={canvasRef}
+            className="block h-full w-full transition-opacity duration-700 ease-out"
+            style={{ opacity: loadPhase === "boot" ? 0 : 1 }}
+            aria-hidden
+          />
 
           {/* Base colour-tint overlay */}
           <div
@@ -827,9 +853,8 @@ export default function NetworkHeroCanvas({
                     <img
                       src={partner.src}
                       alt={partner.name}
-                      width={120}
-                      height={44}
-                      loading="lazy"
+                      width={partner.width}
+                      height={partner.height}
                       decoding="async"
                       className="
                         h-6 w-auto max-w-[5rem] object-contain object-center
@@ -846,43 +871,6 @@ export default function NetworkHeroCanvas({
             </div>
           </div>
         </div>
-
-        {/* ── Boot / loading state ────────────────────────────────────────── */}
-        {loadPhase === "boot" && (
-          <div
-            className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-6"
-            style={{ background: "#000d14" }}
-            aria-live="polite"
-            aria-busy
-          >
-            {/* Progress ring */}
-            <div className="relative h-11 w-11" aria-hidden>
-              {/* Track */}
-              <div
-                className="absolute inset-0 rounded-full border-2"
-                style={{ borderColor: "rgba(255,255,255,0.07)" }}
-              />
-              {/* Spinner */}
-              <div
-                className="absolute inset-0 animate-spin rounded-full border-2 border-transparent"
-                style={{ borderTopColor: COLOR_ACCENT }}
-              />
-              {/* Inner dot */}
-              <div
-                className="absolute inset-0 m-auto h-1.5 w-1.5 rounded-full"
-                style={{ background: COLOR_ACCENT, opacity: 0.7 }}
-              />
-            </div>
-
-            {/* Label */}
-            <p
-              className="font-mono text-[0.65rem] uppercase tracking-[0.22em]"
-              style={{ color: "rgba(255,255,255,0.25)" }}
-            >
-              {t.networkHero.initialising}
-            </p>
-          </div>
-        )}
 
         {/* ── Error state ─────────────────────────────────────────────────── */}
         {loadPhase === "error" && (

@@ -312,7 +312,6 @@ export interface Translations {
     ctaPrimary: string;
     ctaSecondary: string;
     trustedBy: string;
-    initialising: string;
     ariaLabel: string;
     trustedLogosLabel: string;
   };

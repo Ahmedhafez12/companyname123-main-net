@@ -17,9 +17,9 @@ interface HeroCustomersBannerProps {
 const DEFAULT_CUSTOMERS: HeroKeyCustomer[] = [
   { name: "STC", logo: "/assets/logos/stc.svg" },
   { name: "BT", logo: "/assets/logos/bt.svg" },
-  { name: "Ericsson", logo: "/assets/logos/ericsson.png" },
+  { name: "Ericsson", logo: "/assets/logos/ericsson.webp" },
   { name: "HP", logo: "/assets/logos/hpe.svg" },
-  { name: "Microsoft", logo: "/assets/logos/microsoft.png" },
+  { name: "Microsoft", logo: "/assets/logos/microsoft.webp" },
   { name: "Nokia", logo: "/assets/logos/nokia-wordmark.svg" },
   { name: "Citibank", logo: "/assets/logos/citi.svg" },
   { name: "IBM", logo: "/assets/logos/ibm.svg" },

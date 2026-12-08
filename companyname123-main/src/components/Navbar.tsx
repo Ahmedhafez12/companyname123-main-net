@@ -202,7 +202,7 @@ function Navbar() {
           <Link
             to={localePath("/")}
             className="flex h-full min-w-0 items-center py-2 opacity-100 transition-opacity duration-300 hover:opacity-80"
-            aria-label="Home"
+            aria-label="Hajz Telecom Co. Ltd. – Home"
             onClick={closeMenu}
           >
             <Logo
