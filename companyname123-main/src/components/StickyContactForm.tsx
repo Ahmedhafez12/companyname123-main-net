@@ -230,6 +230,7 @@ const StickyContactForm: React.FC = () => {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
             onClick={() => setIsOpen(true)}
+            aria-label={t.common.contactUs}
             className="bg-cta text-white p-4 rounded-full shadow-lg hover:bg-accent transition-colors duration-300"
           >
             <div className="p-1">

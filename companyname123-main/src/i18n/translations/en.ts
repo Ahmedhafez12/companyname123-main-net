@@ -451,7 +451,6 @@ const en: Translations = {
     ctaPrimary: "Get Started",
     ctaSecondary: "View Solutions",
     trustedBy: "Trusted By",
-    initialising: "Initialising",
     ariaLabel: "Network hero sequence",
     trustedLogosLabel: "Trusted partner logos",
   },

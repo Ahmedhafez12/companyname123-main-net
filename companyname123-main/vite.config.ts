@@ -35,6 +35,29 @@ function netlifyFunctionsDev(env: Record<string, string>): Plugin {
   };
 }
 
+// Build-only: preload the Latin files of the two main fonts so text renders in
+// its final font sooner. Their file names carry a content hash, so the links
+// are added after bundling.
+function preloadMainFonts(): Plugin {
+  const pattern = /(rubik|montserrat)-latin-wght-normal-[\w-]+\.woff2$/;
+  return {
+    name: 'preload-main-fonts',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        return Object.keys(ctx.bundle ?? {})
+          .filter((file) => pattern.test(file))
+          .map((file) => ({
+            tag: 'link',
+            attrs: { rel: 'preload', href: `/${file}`, as: 'font', type: 'font/woff2', crossorigin: '' },
+            injectTo: 'head' as const,
+          }));
+      },
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   resolve: {
@@ -46,6 +69,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     netlifyFunctionsDev(loadEnv(mode, process.cwd(), '')),
+    preloadMainFonts(),
     // Bundle treemap (stats.html) only for `npm run analyze`.
     // Netlify compresses responses itself and images are pre-optimized with
     // `npm run optimize-images`, so no compression/image plugins run here.

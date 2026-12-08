@@ -100,7 +100,7 @@
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #44C8F5;
+  color: #9EE0F8; /* lighter tint of #44C8F5 for text contrast on the blue panel */
   margin-bottom: 0.625rem;
 }
 
@@ -125,7 +125,7 @@
   gap: 0.5rem;
   padding: clamp(0.75rem, 2vw, 1rem) clamp(1.25rem, 3vw, 1.75rem);
   background: #A6CE39;
-  color: #FFFFFF;
+  color: #000000;
   font-size: clamp(0.9375rem, 1.5vw, 1.125rem);
   font-weight: 700;
   text-decoration: none;

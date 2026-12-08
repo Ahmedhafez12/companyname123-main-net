@@ -22,7 +22,6 @@ const TelecommunicationsPage = lazy(
   () => import("./pages/TelecommunicationsPage"),
 );
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
-const SandboxPage = lazy(() => import("./pages/SandboxPage"));
 
 /** Transparent navbar is only for Home and About Overview. */
 const TRANSPARENT_NAVBAR_PATHS = [
@@ -152,7 +151,6 @@ function App() {
                 <Route path="/privacy" element={<PrivacyPage />} />
                 <Route path="/terms" element={<TermsPage />} />
                 <Route path="/sitemap" element={<SitemapPage />} />
-                <Route path="/sandbox" element={<SandboxPage />} />
 
                 {/* Arabic routes */}
                 <Route path="/ar" element={<HomePage />} />

@@ -433,7 +433,6 @@ const ar: Translations = {
     ctaPrimary: "ابدأ الآن",
     ctaSecondary: "استعرض الحلول",
     trustedBy: "يثق بنا",
-    initialising: "جارٍ التحميل",
     ariaLabel: "عرض بطولي للشبكة",
     trustedLogosLabel: "شعارات الشركاء الموثوقين",
   },
