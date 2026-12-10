@@ -11,6 +11,8 @@
 // this repeatedly is safe and does not keep degrading quality.
 // - Hero frames (hero-sequence*/*.webp) also get an AVIF copy (q50), which
 //   NetworkHeroCanvas prefers when the browser supports it.
+// - Full-size hero frames (hero-sequence/*.webp) also get a 1280px copy in
+//   hero-sequence-1280/ (WebP + AVIF), used on smaller screens.
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
@@ -62,6 +64,20 @@ for (const file of targets) {
 console.log(
   `\n${targets.length} images: ${(before / 1048576).toFixed(1)} MB -> ${(after / 1048576).toFixed(1)} MB`,
 );
+
+// 1280px copies of the full-size hero frames, regenerated when missing or
+// older than the source (their AVIF copies are made just below).
+const isNewer = (a, b) => fs.existsSync(b) && fs.statSync(b).mtimeMs >= fs.statSync(a).mtimeMs;
+let smallCount = 0;
+for (const file of targets.filter((f) => /[/\\]hero-sequence[/\\][^/\\]+\.webp$/i.test(f))) {
+  const small = path.join(path.dirname(file) + "-1280", path.basename(file));
+  if (isNewer(file, small)) continue;
+  fs.mkdirSync(path.dirname(small), { recursive: true });
+  await sharp(fs.readFileSync(file)).resize({ width: 1280 }).webp({ quality: 75 }).toFile(small);
+  if (!targets.includes(small)) targets.push(small);
+  smallCount += 1;
+}
+if (smallCount) console.log(`${smallCount} hero frame 1280px copies written`);
 
 // AVIF copies of the hero frames, regenerated when missing or older than the WebP.
 let avifCount = 0;

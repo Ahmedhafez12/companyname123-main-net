@@ -18,6 +18,11 @@ const COLOR_SKY = "#44C8F5";
 
 const FRAME_COUNT = 50;
 const SEQUENCE_BASE = "/images/hero-sequence";
+// Same frames at 1280px (about half the bytes), for screens where the canvas
+// needs at most SMALL_FRAMES_MAX_PX device pixels across, e.g. 1366x768 and
+// 1280px laptops at normal pixel density.
+const SEQUENCE_BASE_1280 = "/images/hero-sequence-1280";
+const SMALL_FRAMES_MAX_PX = 1400;
 // Portrait phones only ever see the middle of each 1920px frame, so they load
 // an 800px centre crop (same sharpness, about half the bytes).
 // Portrait-phone crop of frame 1. Only frame 1 exists here: these screens
@@ -27,7 +32,10 @@ const MOBILE_FRAMES_QUERY = "(max-width: 767px) and (max-aspect-ratio: 3/4)";
 // Matches the index.css rule that collapses the hero to one viewport on small
 // screens. There is nothing to scroll through there, so only frame 1 shows.
 const STATIC_HERO_QUERY = "(max-width: 767px)";
+// Bottom strip cut from every frame, in pixels of a 1088px-tall frame (scaled
+// for the smaller set).
 const SOURCE_CROP_BOTTOM_PX = 50;
+const SOURCE_FULL_HEIGHT = 1088;
 
 // ─── Scroll-animation config ─────────────────────────────────────────────────
 
@@ -80,11 +88,21 @@ const PARTNERS: Partner[] = [
 
 type FrameFormat = "avif" | "webp";
 
+/** Device pixels of frame width needed to cover the viewport (frames are 1920x1088). */
+function coverWidthPx(): number {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  return Math.max(window.innerWidth, window.innerHeight * (1920 / SOURCE_FULL_HEIGHT)) * dpr;
+}
+
 function frameUrl(index1Based: number, format: FrameFormat): string {
   const base =
-    typeof window !== "undefined" && window.matchMedia(MOBILE_FRAMES_QUERY).matches
-      ? SEQUENCE_BASE_MOBILE
-      : SEQUENCE_BASE;
+    typeof window === "undefined"
+      ? SEQUENCE_BASE
+      : window.matchMedia(MOBILE_FRAMES_QUERY).matches
+        ? SEQUENCE_BASE_MOBILE
+        : coverWidthPx() <= SMALL_FRAMES_MAX_PX
+          ? SEQUENCE_BASE_1280
+          : SEQUENCE_BASE;
   return `${base}/scene${String(index1Based).padStart(5, "0")}.${format}`;
 }
 
@@ -132,7 +150,7 @@ function drawImageCover(
   const iw = img.naturalWidth;
   const ih = img.naturalHeight;
   if (!iw || !ih) return;
-  const sh = Math.max(1, ih - SOURCE_CROP_BOTTOM_PX);
+  const sh = Math.max(1, ih - Math.round((SOURCE_CROP_BOTTOM_PX * ih) / SOURCE_FULL_HEIGHT));
   const scale = Math.max(cw / iw, ch / sh);
   const dw = iw * scale;
   const dh = sh * scale;
