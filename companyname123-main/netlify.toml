@@ -15,10 +15,12 @@
   to = "/.netlify/functions/:splat"
   status = 200
 
-# SPA fallback — must come last
+# Every page is prerendered to its own .html file (scripts/prerender.mjs),
+# which Netlify serves before redirects. Any other URL gets the plain app
+# shell, which renders on the client. Must come last.
 [[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/spa.html"
   status = 200
 
 # Hashed build output (JS/CSS/fonts): file names change with content.

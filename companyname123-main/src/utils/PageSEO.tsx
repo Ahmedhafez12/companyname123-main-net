@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { useLocale } from '../i18n';
 
-const SITE_URL = 'https://hajztelecom.com';
+export const SITE_URL = 'https://hajztel.com.sa';
 const SITE_NAME = 'Hajz Telecommunication Co Ltd.';
 const SITE_NAME_AR = '\u0634\u0631\u0643\u0629 \u062d\u062c\u0632 \u0644\u0644\u0627\u062a\u0635\u0627\u0644\u0627\u062a \u0627\u0644\u0645\u062d\u062f\u0648\u062f\u0629';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
@@ -43,6 +43,10 @@ export default function PageSEO({
   const siteName = isArabic ? SITE_NAME_AR : SITE_NAME;
   const ogLocale = isArabic ? 'ar_SA' : 'en_US';
   const fullUrl = `${SITE_URL}${path}`;
+  // Same page in each language, for hreflang alternates.
+  const basePath = path === '/ar' ? '/' : path.replace(/^\/ar\//, '/');
+  const enUrl = `${SITE_URL}${basePath}`;
+  const arUrl = `${SITE_URL}${basePath === '/' ? '/ar' : `/ar${basePath}`}`;
 
   const organizationSchema = {
     '@context': 'https://schema.org',
@@ -105,6 +109,9 @@ export default function PageSEO({
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={fullUrl} />
+      <link rel="alternate" hrefLang="en" href={enUrl} />
+      <link rel="alternate" hrefLang="ar" href={arUrl} />
+      <link rel="alternate" hrefLang="x-default" href={enUrl} />
       <meta property="og:type" content={ogType} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
