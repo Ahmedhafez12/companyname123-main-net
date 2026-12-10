@@ -22,11 +22,12 @@ const LOGO_SIZES: Record<string, [number, number]> = {
   '/assets/logos/iptechlabs.webp': [480, 38],
   '/assets/logos/jr-telephone.webp': [400, 134],
   '/assets/logos/fora.webp': [250, 63],
+  '/assets/logos/kerpen.webp': [480, 120],
 };
 
 /**
- * White plate that shows a brand logo. Falls back to the brand name when the
- * (often third-party hosted) logo fails to load.
+ * White plate that shows a brand logo. Shows the brand name instead when there
+ * is no logo or it fails to load.
  */
 export default function LogoPlate({
   name,
@@ -35,16 +36,16 @@ export default function LogoPlate({
   imgClassName = 'max-h-[55%] max-w-[72%]',
 }: {
   name: string;
-  logo: string;
+  logo?: string;
   className?: string;
   imgClassName?: string;
 }) {
   const [failed, setFailed] = useState(false);
-  const size = LOGO_SIZES[logo];
+  const size = logo ? LOGO_SIZES[logo] : undefined;
 
   return (
     <div className={`flex items-center justify-center bg-white ${className}`}>
-      {failed ? (
+      {failed || !logo ? (
         <span className="font-sans font-bold text-[#002C3D] text-sm sm:text-base text-center px-3 leading-tight">{name}</span>
       ) : (
         <img

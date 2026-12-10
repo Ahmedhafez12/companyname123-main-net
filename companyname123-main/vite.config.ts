@@ -136,6 +136,9 @@ export default defineConfig(({ mode }) => ({
   resolve: {
     dedupe: ['react', 'react-dom', 'react-router-dom', 'framer-motion'],
   },
+  // The build-time prerender (scripts/prerender.mjs) bundles its dependencies
+  // so Node does not have to load CommonJS packages like react-helmet-async.
+  ssr: { noExternal: true },
   optimizeDeps: {
     include: ['react', 'react-dom', 'react-router-dom', 'framer-motion', 'react-error-boundary'],
   },

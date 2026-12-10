@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import PageSEO from '../utils/PageSEO';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { Link, useLocation } from 'react-router-dom';
@@ -66,17 +66,18 @@ const reveal = (delay = 0, y = 28) => ({
 });
 
 function useMediaQuery(query: string) {
-  const [matches, setMatches] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia(query).matches : false,
+  // The server snapshot (false) is used while hydrating prerendered HTML, so
+  // the first browser render matches it; React then re-renders with the
+  // real value.
+  return useSyncExternalStore(
+    useCallback((onChange: () => void) => {
+      const mql = window.matchMedia(query);
+      mql.addEventListener('change', onChange);
+      return () => mql.removeEventListener('change', onChange);
+    }, [query]),
+    () => window.matchMedia(query).matches,
+    () => false,
   );
-  useEffect(() => {
-    const mql = window.matchMedia(query);
-    const onChange = () => setMatches(mql.matches);
-    onChange();
-    mql.addEventListener('change', onChange);
-    return () => mql.removeEventListener('change', onChange);
-  }, [query]);
-  return matches;
 }
 
 // ── Shared bits ──────────────────────────────────────────────

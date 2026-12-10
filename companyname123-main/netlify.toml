@@ -15,11 +15,29 @@
   to = "/.netlify/functions/:splat"
   status = 200
 
-# SPA fallback — must come last
+# Every page is prerendered to its own .html file (scripts/prerender.mjs),
+# which Netlify serves before redirects. Any other URL gets the plain app
+# shell, which renders on the client. Must come last.
 [[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/spa.html"
   status = 200
+
+# Security headers for every response.
+# - HSTS without includeSubDomains, so other hajztel.com.sa subdomains are
+#   not forced onto HTTPS by this site.
+# - frame-ancestors / X-Frame-Options stop other sites from framing pages.
+# No full Content-Security-Policy yet: it would have to list Google
+# Analytics, Google Maps and every image host, and is easy to get wrong.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 
 # Hashed build output (JS/CSS/fonts): file names change with content.
 [[headers]]
