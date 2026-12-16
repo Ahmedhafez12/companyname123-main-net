@@ -1,5 +1,5 @@
-import React from 'react';
-import { m as motion, useReducedMotion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { m as motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useTranslation, useLocale } from '../../i18n';
 import { DirectionalArrow, Eyebrow, GradientText, SectionHeader, SectionTitle } from './SolutionKit';
@@ -407,5 +407,87 @@ export function RelatedSolutions({ current }: { current: SolutionKey }) {
         </div>
       </div>
     </section>
+  );
+}
+
+// ── Reading progress ─────────────────────────────────────────
+
+/** Thin bar along the top of the window that fills as the page is read. */
+export function ScrollProgress() {
+  const { isRTL } = useLocale();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
+
+  return (
+    <motion.div
+      aria-hidden
+      className={`fixed top-0 inset-x-0 h-[3px] z-[70] pointer-events-none ${isRTL ? 'origin-right' : 'origin-left'}`}
+      style={{ scaleX, background: `linear-gradient(${isRTL ? '270deg' : '90deg'}, ${C.cta}, ${C.secondary})` }}
+    />
+  );
+}
+
+// ── Section rail ─────────────────────────────────────────────
+
+/** Fixed dots at the side of wide screens: shows the section in view and jumps to any other. */
+export function SectionRail({ items, label }: { items: { id: string; label: string }[]; label: string }) {
+  const [active, setActive] = useState<string | null>(null);
+
+  // Keyed on the ids, so a new array with the same sections doesn't reconnect the observer.
+  const ids = items.map((i) => i.id).join(',');
+
+  useEffect(() => {
+    // The hero and the FAQ are watched too: reaching either hides the rail.
+    const els = ['overview', ...ids.split(','), 'faq']
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el);
+    if (!els.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit) setActive(hit.target.id === 'overview' || hit.target.id === 'faq' ? null : hit.target.id);
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [ids]);
+
+  const go = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' });
+  };
+
+  return (
+    <nav
+      aria-label={label}
+      className={`hidden xl:flex fixed top-1/2 -translate-y-1/2 end-5 z-40 flex-col gap-3 transition-opacity duration-500 ${active ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+    >
+      {items.map((item, i) => {
+        const isActive = item.id === active;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => go(item.id)}
+            aria-current={isActive ? 'true' : undefined}
+            className="group relative flex items-center justify-end min-h-0 h-5"
+          >
+            <span className="absolute end-7 whitespace-nowrap rounded-full border border-white/15 bg-[#002C3D]/90 backdrop-blur-md px-3 py-1 font-sans text-xs font-semibold text-white opacity-0 translate-x-1 rtl:-translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 transition-all duration-300 pointer-events-none">
+              <span style={{ color: C.cta }}>{pad(i + 1)}</span> {item.label}
+            </span>
+            <span
+              className="block rounded-full transition-all duration-300"
+              style={{
+                width: isActive ? 10 : 7,
+                height: isActive ? 22 : 7,
+                background: isActive ? C.cta : 'rgba(255,255,255,0.35)',
+                boxShadow: isActive ? `0 0 12px ${C.cta}88` : 'none',
+              }}
+            />
+          </button>
+        );
+      })}
+    </nav>
   );
 }

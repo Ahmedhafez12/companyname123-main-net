@@ -14,7 +14,7 @@ import Footer from '../components/Footer';
 import { useTranslation, useLocale } from '../i18n';
 import { CtaBand, GradientText, SolutionHero } from '../components/solutions/SolutionKit';
 import { useHashScroll } from '../components/solutions/solutionKitUtils';
-import { AlternatingRows, HallmarksPanel, RelatedSolutions, SolutionBackdrop, Ticker } from '../components/solutions/SolutionSections';
+import { AlternatingRows, HallmarksPanel, RelatedSolutions, ScrollProgress, SectionRail, SolutionBackdrop, Ticker } from '../components/solutions/SolutionSections';
 
 const IMG = '/assets/Telecommunications/';
 const MODERN = 'Modern_premium_corporate_photography_for_a_network_';
@@ -48,6 +48,7 @@ function TelecommunicationsPage() {
   ];
 
   const units = tp.businessUnits;
+  const navItems = units.map((u, i) => ({ id: UNITS[i]?.id ?? `unit-${i}`, label: u.title }));
 
   return (
     <div className="relative">
@@ -60,6 +61,8 @@ function TelecommunicationsPage() {
       />
 
       <SolutionBackdrop />
+      <ScrollProgress />
+      <SectionRail items={navItems} label={`${tp.coreSolutionsTitle} ${tp.coreSolutionsHighlight}`} />
 
       <SolutionHero
         breadcrumbs={breadcrumbs}
@@ -74,7 +77,7 @@ function TelecommunicationsPage() {
         imageAlt={tp.heroImageAlt}
         primaryCta={{ to: localePath('/contact'), label: t.common.contactUs }}
         secondaryCta={{ targetId: 'business-unit', label: `${tp.coreSolutionsTitle} ${tp.coreSolutionsHighlight}` }}
-        navItems={units.map((u, i) => ({ id: UNITS[i]?.id ?? `unit-${i}`, label: u.title }))}
+        navItems={navItems}
         navLabel={`${tp.coreSolutionsTitle} ${tp.coreSolutionsHighlight}`}
       />
 

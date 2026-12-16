@@ -40,7 +40,7 @@ import Footer from '../components/Footer';
 import { useTranslation, useLocale } from '../i18n';
 import { CtaBand, GradientText, SectionHeader, SolutionHero } from '../components/solutions/SolutionKit';
 import { C, EASE, GLASS, HAIRLINE, pad, reveal, useHashScroll } from '../components/solutions/solutionKitUtils';
-import { AlternatingRows, EditorialList, PhotoMosaic, RelatedSolutions, SignalProcess, SolutionBackdrop, Ticker } from '../components/solutions/SolutionSections';
+import { AlternatingRows, EditorialList, PhotoMosaic, RelatedSolutions, SignalProcess, ScrollProgress, SectionRail, SolutionBackdrop, Ticker } from '../components/solutions/SolutionSections';
 
 const CC = '/assets/CommandandControl/';
 const TEL = '/assets/Telecommunications/';
@@ -205,6 +205,8 @@ function CommandControlPage() {
       />
 
       <SolutionBackdrop />
+      <ScrollProgress />
+      <SectionRail items={navItems} label={cp.badge} />
 
       <SolutionHero
         breadcrumbs={breadcrumbs}

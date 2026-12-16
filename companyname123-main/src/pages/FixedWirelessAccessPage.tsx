@@ -33,7 +33,7 @@ import LogoPlate from '../components/brands/LogoPlate';
 import { useTranslation, useLocale } from '../i18n';
 import { CtaBand, Eyebrow, GradientText, SectionHeader, SectionTitle, SolutionHero } from '../components/solutions/SolutionKit';
 import { C, GLASS, HAIRLINE, pad, reveal, useHashScroll } from '../components/solutions/solutionKitUtils';
-import { AlternatingRows, EditorialList, HallmarksPanel, PhotoMosaic, RelatedSolutions, SignalProcess, SolutionBackdrop, Ticker } from '../components/solutions/SolutionSections';
+import { AlternatingRows, EditorialList, HallmarksPanel, PhotoMosaic, RelatedSolutions, SignalProcess, ScrollProgress, SectionRail, SolutionBackdrop, Ticker } from '../components/solutions/SolutionSections';
 
 const TEL = '/assets/Telecommunications/';
 const CC = '/assets/CommandandControl/';
@@ -359,6 +359,8 @@ export default function FixedWirelessAccessPage() {
       <PageSEO title={fp.seoTitle} description={fp.seoDescription} path={localePath(PATH)} breadcrumbs={breadcrumbs} faq={fp.faq} />
 
       <SolutionBackdrop />
+      <ScrollProgress />
+      <SectionRail items={navItems} label={fp.badge} />
 
       <SolutionHero
         breadcrumbs={breadcrumbs}
