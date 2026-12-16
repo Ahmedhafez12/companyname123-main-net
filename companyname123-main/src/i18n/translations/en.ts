@@ -944,6 +944,7 @@ const en: Translations = {
       { value: "5", label: "Delivery phases, from pre-sales to maintenance" },
     ],
     locationsLabel: "Nationwide presence",
+    capabilities: ["Microwave", "RF engineering", "IBS/DAS", "Off-air repeaters", "PTP/PMP links", "Enterprise Wi-Fi", "RF over Fiber", "Radio gateways", "TETRA coverage"],
     locations: ["Riyadh (HQ)", "Jeddah", "Al Khobar", "Jubail", "Abha"],
     solutionsTitle: "Our wireless",
     solutionsHighlight: "solutions",

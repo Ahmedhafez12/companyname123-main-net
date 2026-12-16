@@ -239,6 +239,7 @@ export interface Translations {
     strengths: { title: string; description: string }[];
     stats: { value: string; label: string }[];
     locationsLabel: string;
+    capabilities: string[];
     locations: string[];
     solutionsTitle: string;
     solutionsHighlight: string;
