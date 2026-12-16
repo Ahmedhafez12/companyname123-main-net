@@ -98,6 +98,28 @@ const en: Translations = {
               },
             ],
           },
+          {
+            label: "Fixed Wireless Access",
+            path: "/what-we-do/fixed-wireless-access",
+            anchors: [
+              {
+                label: "Overview",
+                path: "/what-we-do/fixed-wireless-access#overview",
+              },
+              {
+                label: "Our Solutions",
+                path: "/what-we-do/fixed-wireless-access#solutions",
+              },
+              {
+                label: "Technology Stack",
+                path: "/what-we-do/fixed-wireless-access#tech-stack",
+              },
+              {
+                label: "Industries We Serve",
+                path: "/what-we-do/fixed-wireless-access#industries",
+              },
+            ],
+          },
         ],
       },
       {
@@ -148,6 +170,14 @@ const en: Translations = {
       {
         name: "Core Solutions",
         href: "/what-we-do/command-control#core-solutions",
+      },
+    ],
+    fwa: "Fixed Wireless Access",
+    fwaItems: [
+      { name: "Overview", href: "/what-we-do/fixed-wireless-access" },
+      {
+        name: "Our Solutions",
+        href: "/what-we-do/fixed-wireless-access#solutions",
       },
     ],
     contact: "Contact",
@@ -336,6 +366,14 @@ const en: Translations = {
           { name: "Our Customers", path: "/customers" },
           { name: "Our Partners", path: "/partners" },
           { name: "Contact", path: "/contact" },
+        ],
+      },
+      {
+        title: "Solutions",
+        links: [
+          { name: "Telecommunications", path: "/what-we-do/telecommunications" },
+          { name: "Command & Control", path: "/what-we-do/command-control" },
+          { name: "Fixed Wireless Access", path: "/what-we-do/fixed-wireless-access" },
         ],
       },
       {
@@ -540,6 +578,7 @@ const en: Translations = {
     },
     exploreTelecom: "Explore Telecommunications",
     exploreCommandControl: "Explore Command & Control",
+    exploreFwa: "Explore Fixed Wireless Access",
     reachScaleSpeed: {
       reach: {
         title: "Reach",
@@ -863,6 +902,261 @@ const en: Translations = {
         question: "What makes Hajz Telecom different from other providers?",
         answer:
           "With 32+ years of experience, vendor-agnostic solutions, senior-led project teams, expertise, and deep-dive knowledge in the technology we use regarding our solutions.",
+      },
+    ],
+  },
+
+  fwaPage: {
+    seoTitle: "Fixed Wireless Access | Microwave, RF, IBS/DAS & Wi-Fi | Hajz Telecom",
+    seoDescription:
+      "HTC's Fixed Wireless Access unit engineers, supplies and installs microwave, RF, in-building (IBS/DAS), point-to-point/multipoint, Wi-Fi and specialized RF/radio solutions for carriers, tower operators and enterprises across Saudi Arabia.",
+    badge: "Fixed Wireless Access",
+    headline: "Fixed Wireless",
+    headlineHighlight: "Access",
+    subheadline:
+      "Microwave, RF, in-building coverage (IBS/DAS), enterprise wireless links, Wi-Fi and custom RF/radio integration, with end-to-end engineering, supply and installation for carriers, tower operators and mission-critical enterprises.",
+    heroImageAlt: "Telecom tower linking a remote desert landscape",
+    breadcrumbs: { home: "Home", fwa: "Fixed Wireless Access" },
+    introTitle: "Coverage and capacity,",
+    introHighlight: "end to end",
+    introBody:
+      "HTC provides turnkey, end-to-end accountability for wireless and connectivity, from the first survey and RF engineering through equipment supply, installation, testing and commissioning, to ongoing maintenance. You get reliable coverage and high-capacity wireless transport in challenging indoor, underground and tunnel, rural and mission-critical environments, while protecting existing investments and scaling smoothly for 5G, smart buildings and future growth.",
+    strengths: [
+      {
+        title: "Engineering-led execution",
+        description:
+          "In-house site surveys, line-of-sight and path profiling, RF/iBwave modelling, model tuning, frequency coordination, commissioning and acceptance reporting.",
+      },
+      {
+        title: "Carrier and enterprise capability",
+        description:
+          "Proven delivery on operator MW, RF and IBS rollouts (e.g. Nokia, Tawal), plus enterprise off-air repeaters, DAS for tunnels, PTP/PMP, Wi-Fi and custom RF/radio solutions.",
+      },
+      {
+        title: "Regulatory and compliance readiness",
+        description:
+          "Aligned with local and international standards, including CST product conformity documentation and specialized security and spectrum certifications where applicable.",
+      },
+    ],
+    stats: [
+      { value: "30+", label: "Years in the Saudi market, operating since 1994" },
+      { value: "5", label: "Cities with local support and execution" },
+      { value: "5", label: "Delivery phases, from pre-sales to maintenance" },
+    ],
+    locationsLabel: "Nationwide presence",
+    locations: ["Riyadh (HQ)", "Jeddah", "Al Khobar", "Jubail", "Abha"],
+    solutionsTitle: "Our wireless",
+    solutionsHighlight: "solutions",
+    solutionsSubtitle:
+      "One partner for carrier transmission, in-building coverage, enterprise links and Wi-Fi, and the specialized RF and radio systems that connect them.",
+    solutions: [
+      {
+        title: "Carrier MW, RF & IBS/DAS Implementation",
+        description:
+          "Engineering, supply and installation for carrier and tower deployments with partners such as Nokia and Tawal, covering microwave links, RF optimization and multi-operator indoor/DAS networks.",
+      },
+      {
+        title: "Off-Air Repeaters & Indoor/Tunnel Coverage",
+        description:
+          "Off-air signal boosters and DAS/repeater systems (Maven Wireless, Nextivity CEL-FI) that deliver reliable cellular and critical/TETRA coverage in buildings, basements, malls, campuses and tunnels.",
+      },
+      {
+        title: "Point-to-Point (PTP) & Point-to-Multipoint (PMP) Links",
+        description:
+          "Long-range, high-throughput wireless connectivity (Cambium Networks, including tactical and ruggedized options) for site-to-site transport, backhaul, surveillance and remote operations.",
+      },
+      {
+        title: "Enterprise Wi-Fi",
+        description:
+          "Wireless LAN site survey, design, supply and deployment (Cambium Networks) for high-performance indoor and campus access that supports business operations, mobility and connected devices.",
+      },
+      {
+        title: "RF over Fiber & Radio Gateways",
+        description:
+          "Custom-engineered transport over fiber and dark fiber (e.g. ViaLite) and cross-system radio gateways (e.g. Hytera) for specialized communication needs.",
+      },
+      {
+        title: "Engineering, Supply & Installation Services",
+        description:
+          "End-to-end surveys, RF and path design, equipment supply, installation, commissioning, acceptance reporting and maintenance.",
+      },
+    ],
+    processTitle: "How we",
+    processHighlight: "deliver",
+    processSubtitle:
+      "Every project follows the same structured phases, with ongoing operational support once it is live.",
+    processSteps: [
+      {
+        title: "Pre-Sales",
+        description: "Requirements, site conditions and the right architecture, agreed up front.",
+      },
+      {
+        title: "Survey",
+        description: "Site surveys, benchmarking and line-of-sight and path profiling.",
+      },
+      {
+        title: "Design",
+        description: "RF/iBwave modelling, model tuning, link planning and frequency coordination.",
+      },
+      {
+        title: "Build",
+        description: "Equipment supply, installation, testing, commissioning and acceptance reporting.",
+      },
+      {
+        title: "Maintain",
+        description: "Lifecycle maintenance and SLA-backed operational support.",
+      },
+    ],
+    edgeTitle: "Our competitive",
+    edgeHighlight: "edge",
+    edge: [
+      {
+        title: "Full-scope ownership",
+        description:
+          "Single-partner accountability across professional engineering services, equipment supply, and installation and commissioning.",
+      },
+      {
+        title: "Broad wireless portfolio",
+        description:
+          "Carrier MW, RF and IBS/DAS combined with enterprise off-air repeaters, PTP/PMP, Wi-Fi and bespoke RF-over-Fiber or radio gateway solutions.",
+      },
+      {
+        title: "Multi-operator, multi-technology",
+        description:
+          "Experience designing and deploying multi-operator, multi-band, and public safety/TETRA plus cellular architectures.",
+      },
+      {
+        title: "No rip-and-replace",
+        description:
+          "We bridge legacy and modern interfaces and systems, so you can upgrade capacity and coverage cleanly.",
+      },
+      {
+        title: "Lifecycle and SLA support",
+        description:
+          "Structured deployment phases (Pre-Sales, Survey, Design, Build, Maintain) backed by ongoing operational support.",
+      },
+    ],
+    hallmarksTitle: "Service",
+    hallmarksHighlight: "hallmarks",
+    hallmarks: [
+      {
+        title: "End-to-end, turnkey execution",
+        description:
+          "Complete ownership across surveys, RF and path design, supply, installation, commissioning and acceptance, reducing handoffs and ensuring measurable performance.",
+      },
+      {
+        title: "Carrier-grade, mission-critical reliability",
+        description:
+          "Proven high-availability wireless and communications infrastructure for telecom partners, enterprises, transit and tunnels, and critical operations.",
+      },
+      {
+        title: "Tailored, future-ready architecture",
+        description:
+          "Engineered around real site conditions, multi-operator and multi-band needs, and custom requirements such as RF over Fiber and radio gateways, with ongoing support.",
+      },
+    ],
+    techStackTitle: "Technology",
+    techStackHighlight: "stack",
+    techStackSubtitle: "The platforms and tools behind our designs and deployments.",
+    techStack: [
+      {
+        title: "In-building, DAS & repeaters",
+        vendors: "Maven Wireless · Nextivity CEL-FI",
+        description:
+          "Digital repeaters, off-air masters, remote units and fiber distribution/POI platforms (e.g. Maven Orion, Stratus, Helix, Cirrus, Exo, Tropo; Nextivity CEL-FI) for commercial buildings, campuses, stadiums and venues, and tunnels.",
+      },
+      {
+        title: "PTP, PMP & Wi-Fi",
+        vendors: "Cambium Networks",
+        description:
+          "Point-to-point, point-to-multipoint and enterprise Wi-Fi platforms, including ruggedized/tactical microwave such as PTP 700 where applicable, for backhaul, enterprise access and resilient connectivity.",
+      },
+      {
+        title: "Specialized RF & radio systems",
+        vendors: "ViaLite · Hytera",
+        description:
+          "RF-over-Fiber and dark-fiber transport and radio gateway technologies for long-haul or isolated RF transport and radio interoperability.",
+      },
+      {
+        title: "RF survey, design & testing tools",
+        vendors: "iBwave · RF test & analyzer equipment",
+        description:
+          "Site survey and benchmarking, and RF simulation and modelling tools, used for coverage prediction, link profiling, commissioning and acceptance.",
+      },
+    ],
+    industriesTitle: "Industries we",
+    industriesHighlight: "serve",
+    industriesSubtitle: "Wireless coverage and capacity wherever operations depend on it.",
+    industries: [
+      {
+        title: "Telecommunications & towers",
+        description:
+          "Carrier MW, RF and IBS/DAS rollouts with partners such as Nokia and Tawal, expanding coverage, capacity and deployment efficiency.",
+      },
+      {
+        title: "Real estate, hospitality, retail & healthcare",
+        description:
+          "In-building cellular, repeater and Wi-Fi coverage for offices, malls, hotels, campuses and hospitals, improving occupant experience, safety communications and operational reliability.",
+      },
+      {
+        title: "Transportation, tunnels & infrastructure",
+        description:
+          "Resilient cellular and TETRA/critical coverage in tunnels, transit corridors and large facilities.",
+      },
+      {
+        title: "Defense, public safety & mission-critical",
+        description:
+          "Ruggedized wireless links, radio gateways and specialized RF transport where high reliability and security are essential.",
+      },
+      {
+        title: "Industrial, energy & remote sites",
+        description:
+          "Distributed and hard-to-reach sites connected through PTP/PMP, Wi-Fi and custom RF and fiber solutions.",
+      },
+    ],
+    partnersTitle: "Strategic",
+    partnersHighlight: "partners",
+    partnersSubtitle: "The carriers, tower companies and vendors we deliver with.",
+    partnerGroups: [
+      {
+        title: "Carrier & infrastructure rollout partners",
+        partners: [
+          { name: "Nokia", role: "Carrier MW, RF & IBS rollouts" },
+          { name: "Tawal", role: "Tower infrastructure" },
+        ],
+      },
+      {
+        title: "Wireless, DAS, repeater & RF/radio vendors",
+        partners: [
+          { name: "Maven Wireless", role: "DAS & digital repeaters" },
+          { name: "Cambium Networks", role: "PTP/PMP & Wi-Fi" },
+          { name: "Nextivity (CEL-FI)", role: "Off-air repeaters" },
+          { name: "ViaLite", role: "RF over Fiber" },
+          { name: "Hytera", role: "Radio gateways" },
+        ],
+      },
+    ],
+    faqSubtitle: "Common questions about our fixed wireless and coverage solutions.",
+    faq: [
+      {
+        question: "What does HTC's Fixed Wireless Access unit cover?",
+        answer:
+          "Microwave (MW), RF, in-building solutions (IBS/DAS), enterprise wireless links (PTP/PMP), Wi-Fi and custom RF/radio integration. We handle engineering, supply and installation for carriers, tower operators and enterprise and mission-critical clients.",
+      },
+      {
+        question: "Can you provide mobile coverage in basements, malls and tunnels?",
+        answer:
+          "Yes. We design and deploy off-air repeaters and distributed antenna systems (including Maven Wireless and Nextivity CEL-FI) that deliver reliable cellular and critical/TETRA coverage in buildings, basements, malls, campuses and tunnels.",
+      },
+      {
+        question: "Do we have to replace our existing systems?",
+        answer:
+          "No. We bridge legacy and modern interfaces and systems, for example with RF over Fiber and radio gateways, so you can upgrade capacity and coverage without a rip-and-replace.",
+      },
+      {
+        question: "Where do you operate, and do you support systems after deployment?",
+        answer:
+          "We are headquartered in Riyadh, with local support and execution in Jeddah, Al Khobar, Jubail and Abha. After commissioning, we provide lifecycle maintenance and SLA-backed operational support.",
       },
     ],
   },

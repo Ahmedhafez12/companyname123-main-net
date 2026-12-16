@@ -55,6 +55,8 @@ export interface Translations {
     telecomItems: FooterLink[];
     commandControl: string;
     commandItems: FooterLink[];
+    fwa: string;
+    fwaItems: FooterLink[];
     contact: string;
     contactInfo: ContactInfo[];
     legal: string;
@@ -221,6 +223,53 @@ export interface Translations {
     faq: { question: string; answer: string }[];
   };
 
+  // Fixed Wireless Access page
+  fwaPage: {
+    seoTitle: string;
+    seoDescription: string;
+    badge: string;
+    headline: string;
+    headlineHighlight: string;
+    subheadline: string;
+    heroImageAlt: string;
+    breadcrumbs: { home: string; fwa: string };
+    introTitle: string;
+    introHighlight: string;
+    introBody: string;
+    strengths: { title: string; description: string }[];
+    stats: { value: string; label: string }[];
+    locationsLabel: string;
+    locations: string[];
+    solutionsTitle: string;
+    solutionsHighlight: string;
+    solutionsSubtitle: string;
+    solutions: { title: string; description: string }[];
+    processTitle: string;
+    processHighlight: string;
+    processSubtitle: string;
+    processSteps: { title: string; description: string }[];
+    edgeTitle: string;
+    edgeHighlight: string;
+    edge: { title: string; description: string }[];
+    hallmarksTitle: string;
+    hallmarksHighlight: string;
+    hallmarks: { title: string; description: string }[];
+    techStackTitle: string;
+    techStackHighlight: string;
+    techStackSubtitle: string;
+    techStack: { title: string; vendors: string; description: string }[];
+    industriesTitle: string;
+    industriesHighlight: string;
+    industriesSubtitle: string;
+    industries: { title: string; description: string }[];
+    partnersTitle: string;
+    partnersHighlight: string;
+    partnersSubtitle: string;
+    partnerGroups: { title: string; partners: { name: string; role: string }[] }[];
+    faqSubtitle: string;
+    faq: { question: string; answer: string }[];
+  };
+
   // Command & Control page
   commandControlPage: {
     seoTitle: string;
@@ -349,6 +398,7 @@ export interface Translations {
     commandControlServices: { title: string; subtitle: string };
     exploreTelecom: string;
     exploreCommandControl: string;
+    exploreFwa: string;
     reachScaleSpeed: {
       reach: { title: string; description: string };
       scale: { title: string; description: string };

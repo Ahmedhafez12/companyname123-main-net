@@ -69,6 +69,7 @@ function preloadRouteChunks(): Plugin {
     '/about/overview': 'src/pages/AboutUsPage.tsx',
     '/what-we-do/command-control': 'src/pages/CommandControlPage.tsx',
     '/what-we-do/telecommunications': 'src/pages/TelecommunicationsPage.tsx',
+    '/what-we-do/fixed-wireless-access': 'src/pages/FixedWirelessAccessPage.tsx',
     '/customers': 'src/pages/CustomersPage.tsx',
     '/partners': 'src/pages/PartnersPage.tsx',
     '/contact': 'src/pages/ContactPage.tsx',

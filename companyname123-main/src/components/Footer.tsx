@@ -182,6 +182,14 @@ const Footer: React.FC = () => {
                   {t.footer.commandItems.map((l) => <NavLink key={l.name} href={l.href} isRTL={isRTL}>{l.name}</NavLink>)}
                 </ul>
               </div>
+              <div className="mt-6">
+                <h3 className="text-white/90 text-[11px] font-semibold uppercase tracking-[0.2em] mb-4">
+                  {t.footer.fwa}
+                </h3>
+                <ul className="space-y-2.5">
+                  {t.footer.fwaItems.map((l) => <NavLink key={l.name} href={l.href} isRTL={isRTL}>{l.name}</NavLink>)}
+                </ul>
+              </div>
             </FooterCol>
           </motion.div>
 
