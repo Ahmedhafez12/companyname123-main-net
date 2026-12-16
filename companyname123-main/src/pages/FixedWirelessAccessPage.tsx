@@ -32,7 +32,8 @@ import Footer from '../components/Footer';
 import LogoPlate from '../components/brands/LogoPlate';
 import { useTranslation, useLocale } from '../i18n';
 import { CtaBand, Eyebrow, GradientText, SectionHeader, SectionTitle, SolutionHero } from '../components/solutions/SolutionKit';
-import { C, pad, reveal, useHashScroll } from '../components/solutions/solutionKitUtils';
+import { C, GLASS, HAIRLINE, pad, reveal, useHashScroll } from '../components/solutions/solutionKitUtils';
+import { AlternatingRows, EditorialList, HallmarksPanel, PhotoMosaic, RelatedSolutions, SignalProcess, SolutionBackdrop, Ticker } from '../components/solutions/SolutionSections';
 
 const TEL = '/assets/Telecommunications/';
 const CC = '/assets/CommandandControl/';
@@ -75,8 +76,6 @@ const PARTNER_LOGOS: Record<string, string> = {
   'Cambium Networks': '/assets/Cambium-Networks-Logo.webp',
 };
 
-const glass = 'linear-gradient(160deg, rgba(0,94,150,0.28), rgba(0,30,45,0.72))';
-const hairline = 'border border-white/[0.08]';
 
 // ── Coverage map ─────────────────────────────────────────────
 // The five cities placed by longitude/latitude (an equirectangular sketch,
@@ -183,34 +182,6 @@ function CoverageMap({ cities, label }: { cities: string[]; label: string }) {
   );
 }
 
-// ── Capability ticker ────────────────────────────────────────
-
-function CapabilityTicker() {
-  const { t } = useTranslation();
-  const items = t.fwaPage.capabilities;
-  const row = (hidden: boolean) => (
-    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center">
-      {items.map((c) => (
-        <li key={c} className="flex items-center gap-6 px-6 font-sans font-semibold uppercase tracking-[0.18em] rtl:tracking-normal text-sm sm:text-base text-white/80 whitespace-nowrap">
-          {c}
-          <span aria-hidden className="w-1.5 h-1.5 rotate-45" style={{ background: C.cta }} />
-        </li>
-      ))}
-    </ul>
-  );
-
-  return (
-    <div dir="ltr" className="relative border-y border-white/10 py-5 overflow-hidden" style={{ background: 'rgba(0,30,45,0.55)' }}>
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-24 z-10" style={{ background: 'linear-gradient(90deg, #00283A, transparent)' }} />
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-24 z-10" style={{ background: 'linear-gradient(270deg, #00283A, transparent)' }} />
-      <div className="flex w-max marquee-track motion-reduce:[animation:none]" style={{ animationDuration: '40s' }}>
-        {row(false)}
-        {row(true)}
-      </div>
-    </div>
-  );
-}
-
 // ── 01 Introduction ──────────────────────────────────────────
 
 function Introduction() {
@@ -250,7 +221,7 @@ function Introduction() {
 
           <motion.div {...reveal(0.1)} className="lg:col-span-6">
             <div
-              className={`relative overflow-hidden rounded-[2rem] ${hairline} p-6 sm:p-8`}
+              className={`relative overflow-hidden rounded-[2rem] ${HAIRLINE} p-6 sm:p-8`}
               style={{ background: `radial-gradient(120% 90% at 70% 30%, rgba(0,94,150,0.45), ${C.bg} 70%)`, boxShadow: `0 50px 100px -40px rgba(0,0,0,0.7), 0 0 120px -50px ${C.secondary}66` }}
             >
               <div className="flex items-center justify-between mb-2">
@@ -285,283 +256,6 @@ function Introduction() {
   );
 }
 
-// ── 02 Solutions (mosaic) ────────────────────────────────────
-
-function Solutions() {
-  const { t } = useTranslation();
-  const fp = t.fwaPage;
-
-  return (
-    <section id="solutions" className="relative py-12 md:py-20 scroll-mt-20">
-      <div className="page-container">
-        <SectionHeader index="02" eyebrow={fp.badge} lead={fp.solutionsTitle} highlight={fp.solutionsHighlight} subtitle={fp.solutionsSubtitle} />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 lg:gap-5">
-          {fp.solutions.map((item, i) => {
-            const visual = SOLUTION_VISUALS[i] ?? SOLUTION_VISUALS[0];
-            const Icon = visual.icon;
-            return (
-              <motion.article
-                key={item.title}
-                {...reveal(0.05 * (i % 2), 24)}
-                className={`group relative overflow-hidden rounded-[1.75rem] ${hairline} min-h-[340px] lg:min-h-[400px] flex flex-col justify-end ${SOLUTION_SPANS[i] ?? 'lg:col-span-6'}`}
-                style={{ background: C.bg, boxShadow: '0 40px 80px -40px rgba(0,0,0,0.7)' }}
-              >
-                <img
-                  src={visual.image}
-                  alt=""
-                  aria-hidden
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06]"
-                />
-                <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${C.bg}10 0%, ${C.bg}66 40%, ${C.bg}F2 78%, ${C.bg} 100%)` }} />
-
-                <div className="absolute top-5 inset-x-5 flex items-start justify-between">
-                  <span className="w-12 h-12 rounded-2xl flex items-center justify-center backdrop-blur-md" style={{ background: `${C.cta}`, color: C.bg }}>
-                    <Icon weight="bold" size={22} />
-                  </span>
-                  <span className="font-sans font-bold text-sm tabular-nums text-white/70">{pad(i + 1)}</span>
-                </div>
-
-                <div className="relative p-6 sm:p-7 lg:p-8">
-                  <h3 className="font-sans font-bold text-white leading-tight mb-3" style={{ fontSize: 'clamp(1.3rem, 1.6vw, 1.7rem)' }}>
-                    {item.title}
-                  </h3>
-                  <p className="font-body text-sm lg:text-[0.95rem] text-white/75 leading-relaxed max-w-xl">{item.description}</p>
-                  <span
-                    aria-hidden
-                    className="block mt-5 h-[2px] w-12 rounded-full transition-all duration-500 group-hover:w-28"
-                    style={{ background: `linear-gradient(90deg, ${C.cta}, ${C.secondary})` }}
-                  />
-                </div>
-              </motion.article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ── 03 Delivery (signal path) ────────────────────────────────
-
-function Delivery() {
-  const { t } = useTranslation();
-  const { isRTL } = useLocale();
-  const reduceMotion = useReducedMotion();
-  const fp = t.fwaPage;
-  const side = isRTL ? 'right' : 'left';
-
-  return (
-    <section id="delivery" className="relative py-12 md:py-20 scroll-mt-20">
-      <div className="page-container">
-        <div
-          className={`relative overflow-hidden rounded-[2rem] ${hairline} px-6 py-12 sm:px-10 lg:px-14 lg:py-16`}
-          style={{ background: `radial-gradient(80% 120% at 50% 0%, rgba(68,200,245,0.16), transparent 60%), ${C.bg}` }}
-        >
-          <SectionHeader index="03" eyebrow={fp.badge} lead={fp.processTitle} highlight={fp.processHighlight} subtitle={fp.processSubtitle} center />
-
-          <div className="relative">
-            {/* Path with a travelling pulse (desktop) */}
-            <div aria-hidden className="hidden lg:block absolute top-[2.75rem] inset-x-[10%] h-px bg-white/15">
-              <div className="absolute inset-0" style={{ background: `linear-gradient(${isRTL ? '270deg' : '90deg'}, ${C.secondary}, ${C.cta})`, opacity: 0.7 }} />
-              {!reduceMotion && (
-                <motion.span
-                  className="absolute -top-[5px] w-[11px] h-[11px] rounded-full"
-                  style={{ background: C.cta, boxShadow: `0 0 0 4px ${C.cta}33, 0 0 20px ${C.cta}` }}
-                  initial={{ [side]: '0%' }}
-                  animate={{ [side]: '100%' }}
-                  transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', repeatDelay: 0.6 }}
-                />
-              )}
-            </div>
-            <div aria-hidden className="lg:hidden absolute top-6 bottom-6 start-[1.75rem] w-px" style={{ background: `linear-gradient(180deg, ${C.secondary}, ${C.cta})`, opacity: 0.6 }} />
-
-            <ol className="grid grid-cols-1 lg:grid-cols-5 gap-9 lg:gap-6">
-              {fp.processSteps.map((step, i) => {
-                const Icon = PROCESS_ICONS[i] ?? Wrench;
-                return (
-                  <motion.li key={step.title} {...reveal(0.1 + i * 0.1, 18)} className="group relative flex lg:flex-col items-start lg:items-center gap-5 lg:text-center">
-                    <span className="relative z-10 flex-shrink-0 w-14 h-14 lg:w-[5.5rem] lg:h-[5.5rem] rounded-full flex items-center justify-center" style={{ background: C.bg }}>
-                      <span
-                        className="w-14 h-14 lg:w-16 lg:h-16 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
-                        style={{ background: `linear-gradient(140deg, ${C.cta}, ${C.accent})`, color: C.bg, boxShadow: `0 12px 30px -8px ${C.cta}88` }}
-                      >
-                        <Icon weight="bold" size={24} />
-                      </span>
-                    </span>
-                    <div className="lg:mt-2">
-                      <span className="block font-sans text-xs font-bold tabular-nums tracking-[0.2em] mb-1.5" style={{ color: C.secondary }}>
-                        {pad(i + 1)}
-                      </span>
-                      <h3 className="font-sans font-bold text-white text-xl mb-2">{step.title}</h3>
-                      <p className="font-body text-sm text-white/65 leading-relaxed max-w-[15rem] lg:mx-auto">{step.description}</p>
-                    </div>
-                  </motion.li>
-                );
-              })}
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ── 04 Competitive edge (pinned image + editorial list) ──────
-
-function CompetitiveEdge() {
-  const { t } = useTranslation();
-  const fp = t.fwaPage;
-
-  return (
-    <section id="competitive-edge" className="relative py-12 md:py-20 scroll-mt-20">
-      <div className="page-container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
-              <motion.div {...reveal()}>
-                <Eyebrow index="04" label={fp.badge} />
-                <SectionTitle lead={fp.edgeTitle} highlight={fp.edgeHighlight} />
-              </motion.div>
-              <motion.div {...reveal(0.1)} className={`relative mt-8 overflow-hidden rounded-[1.75rem] ${hairline} aspect-[4/3] lg:aspect-[4/5]`}>
-                <img src={EDGE_IMAGE} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
-                <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 50%, ${C.bg}D9 100%)` }} />
-                <div className="absolute bottom-0 inset-x-0 p-6 flex items-end gap-4">
-                  <span className="font-sans font-bold leading-none" style={{ fontSize: '4rem' }}>
-                    <GradientText>{pad(fp.edge.length)}</GradientText>
-                  </span>
-                  <span className="font-sans font-semibold text-white/85 text-sm leading-snug pb-2 max-w-[12rem]">
-                    {fp.edgeTitle} {fp.edgeHighlight}
-                  </span>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-
-          <ol className="lg:col-span-7 flex flex-col">
-            {fp.edge.map((item, i) => {
-              const Icon = EDGE_ICONS[i] ?? Target;
-              return (
-                <motion.li
-                  key={item.title}
-                  {...reveal(0.05 * i, 18)}
-                  className="group relative grid grid-cols-[auto_1fr] gap-x-5 sm:gap-x-7 py-7 lg:py-9 border-t border-white/10 last:border-b"
-                >
-                  <span className="font-sans font-bold tabular-nums leading-none text-white/20 transition-colors duration-300 group-hover:text-[#A6CE39]" style={{ fontSize: 'clamp(2rem, 3vw, 2.75rem)' }}>
-                    {pad(i + 1)}
-                  </span>
-                  <div>
-                    <h3 className="flex items-center gap-3 font-sans font-bold text-white text-xl lg:text-2xl leading-snug mb-2">
-                      <Icon weight="duotone" size={24} style={{ color: C.secondary }} className="flex-shrink-0" />
-                      {item.title}
-                    </h3>
-                    <p className="font-body text-sm lg:text-base text-white/65 leading-relaxed max-w-xl">{item.description}</p>
-                  </div>
-                </motion.li>
-              );
-            })}
-          </ol>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ── 05 Service hallmarks ─────────────────────────────────────
-
-function Hallmarks() {
-  const { t } = useTranslation();
-  const fp = t.fwaPage;
-
-  return (
-    <section id="service-hallmarks" className="relative py-12 md:py-20 scroll-mt-20">
-      <div className="page-container">
-        <div className="rounded-[2rem] p-px" style={{ background: `linear-gradient(135deg, ${C.cta}99, transparent 35%, transparent 65%, ${C.secondary}99)` }}>
-          <div className="relative overflow-hidden rounded-[calc(2rem-1px)] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
-            <img src={HALLMARKS_IMAGE} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${C.bg}E8 0%, ${C.bg}F5 100%)` }} />
-
-            <div className="relative">
-              <SectionHeader index="05" eyebrow={fp.badge} lead={fp.hallmarksTitle} highlight={fp.hallmarksHighlight} center />
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
-                {fp.hallmarks.map((h, i) => {
-                  const Icon = HALLMARK_ICONS[i] ?? CheckCircle;
-                  return (
-                    <motion.div key={h.title} {...reveal(0.08 * i, 20)} className="text-center">
-                      <span
-                        className="mx-auto mb-6 w-16 h-16 rounded-2xl flex items-center justify-center rotate-45"
-                        style={{ background: `${C.cta}1A`, border: `1px solid ${C.cta}55` }}
-                      >
-                        <Icon weight="duotone" size={30} className="-rotate-45" style={{ color: C.cta }} />
-                      </span>
-                      <h3 className="font-sans font-bold text-white text-xl leading-snug mb-3">{h.title}</h3>
-                      <p className="font-body text-sm lg:text-[0.95rem] text-white/70 leading-[1.75] max-w-sm mx-auto">{h.description}</p>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ── 06 Tech stack (alternating rows) ─────────────────────────
-
-function TechStack() {
-  const { t } = useTranslation();
-  const fp = t.fwaPage;
-
-  return (
-    <section id="tech-stack" className="relative py-12 md:py-20 scroll-mt-20">
-      <div className="page-container">
-        <SectionHeader index="06" eyebrow={fp.badge} lead={fp.techStackTitle} highlight={fp.techStackHighlight} subtitle={fp.techStackSubtitle} />
-
-        <div className="flex flex-col gap-10 lg:gap-12">
-          {fp.techStack.map((item, i) => {
-            const visual = TECH_VISUALS[i] ?? TECH_VISUALS[0];
-            const Icon = visual.icon;
-            const flip = i % 2 === 1;
-            return (
-              <motion.article key={item.title} {...reveal(0.05, 28)} className="group grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
-                <div className={`lg:col-span-5 relative overflow-hidden rounded-[1.75rem] ${hairline} aspect-[16/10] ${flip ? 'lg:order-2' : ''}`} style={{ boxShadow: '0 40px 80px -40px rgba(0,0,0,0.7)' }}>
-                  <img src={visual.image} alt={item.title} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105" />
-                  <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 55%, ${C.bg}99 100%)` }} />
-                </div>
-                <div className="lg:col-span-7">
-                  <div className="flex items-center gap-4 mb-5">
-                    <span className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: C.cta, color: C.bg }}>
-                      <Icon weight="bold" size={22} />
-                    </span>
-                    <span className="font-sans font-bold text-sm tabular-nums tracking-[0.2em] text-white/40">
-                      {pad(i + 1)} / {pad(fp.techStack.length)}
-                    </span>
-                  </div>
-                  <h3 className="font-sans font-bold text-white leading-tight mb-4" style={{ fontSize: 'clamp(1.5rem, 2.2vw, 2.1rem)' }}>
-                    {item.title}
-                  </h3>
-                  <ul className="flex flex-wrap gap-2 mb-5">
-                    {item.vendors.split(' · ').map((v) => (
-                      <li key={v} className="rounded-full px-3.5 py-1 font-sans text-xs sm:text-sm font-semibold" style={{ color: C.secondary, background: `${C.secondary}14`, border: `1px solid ${C.secondary}40` }}>
-                        {v}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="font-body text-sm lg:text-base text-white/70 leading-[1.8]">{item.description}</p>
-                </div>
-              </motion.article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 // ── 07 Industries ────────────────────────────────────────
 
 function Industries() {
@@ -580,8 +274,8 @@ function Industries() {
               <motion.div
                 key={item.title}
                 {...reveal(0.05 * i, 18)}
-                className={`group relative overflow-hidden rounded-[1.5rem] ${hairline} p-6 flex flex-col transition-all duration-500 hover:-translate-y-1.5 hover:border-[#A6CE39]/50 ${i === 4 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
-                style={{ background: glass }}
+                className={`group relative overflow-hidden rounded-[1.5rem] ${HAIRLINE} p-6 flex flex-col transition-all duration-500 hover:-translate-y-1.5 hover:border-[#A6CE39]/50 ${i === 4 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
+                style={{ background: GLASS }}
               >
                 <span aria-hidden className="absolute top-0 inset-x-0 h-[3px] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 rtl:origin-right" style={{ background: `linear-gradient(90deg, ${C.cta}, ${C.secondary})` }} />
                 <Icon aria-hidden weight="thin" size={150} className="absolute -bottom-8 -end-8 text-white/[0.05] transition-colors duration-500 group-hover:text-[#A6CE39]/[0.12]" />
@@ -664,14 +358,7 @@ export default function FixedWirelessAccessPage() {
     <div className="relative">
       <PageSEO title={fp.seoTitle} description={fp.seoDescription} path={localePath(PATH)} breadcrumbs={breadcrumbs} faq={fp.faq} />
 
-      {/* Deep navy backdrop with soft glows, so the content keeps its contrast all the way down. */}
-      <div
-        aria-hidden
-        className="fixed inset-0 pointer-events-none -z-10"
-        style={{
-          background: `radial-gradient(60% 50% at 85% 10%, rgba(68,200,245,0.10), transparent 70%), radial-gradient(50% 45% at 10% 90%, rgba(166,206,57,0.07), transparent 70%), linear-gradient(180deg, #00283A 0%, #00334D 50%, #002536 100%)`,
-        }}
-      />
+      <SolutionBackdrop />
 
       <SolutionHero
         breadcrumbs={breadcrumbs}
@@ -690,17 +377,42 @@ export default function FixedWirelessAccessPage() {
         navLabel={fp.badge}
       />
 
-      <CapabilityTicker />
+      <Ticker items={fp.capabilities} />
       <Introduction />
-      <Solutions />
-      <Delivery />
-      <CompetitiveEdge />
-      <Hallmarks />
-      <TechStack />
+      <PhotoMosaic
+        header={{ id: 'solutions', index: '02', eyebrow: fp.badge, lead: fp.solutionsTitle, highlight: fp.solutionsHighlight, subtitle: fp.solutionsSubtitle }}
+        items={fp.solutions}
+        visuals={SOLUTION_VISUALS}
+        spans={SOLUTION_SPANS}
+      />
+      <SignalProcess
+        header={{ id: 'delivery', index: '03', eyebrow: fp.badge, lead: fp.processTitle, highlight: fp.processHighlight, subtitle: fp.processSubtitle }}
+        steps={fp.processSteps}
+        icons={PROCESS_ICONS}
+      />
+      <EditorialList
+        header={{ id: 'competitive-edge', index: '04', eyebrow: fp.badge, lead: fp.edgeTitle, highlight: fp.edgeHighlight }}
+        items={fp.edge}
+        icons={EDGE_ICONS}
+        image={EDGE_IMAGE}
+      />
+      <HallmarksPanel
+        header={{ id: 'service-hallmarks', index: '05', eyebrow: fp.badge, lead: fp.hallmarksTitle, highlight: fp.hallmarksHighlight }}
+        items={fp.hallmarks}
+        icons={HALLMARK_ICONS}
+        image={HALLMARKS_IMAGE}
+      />
+      <AlternatingRows
+        header={{ id: 'tech-stack', index: '06', eyebrow: fp.badge, lead: fp.techStackTitle, highlight: fp.techStackHighlight, subtitle: fp.techStackSubtitle }}
+        items={fp.techStack}
+        visuals={TECH_VISUALS}
+      />
       <Industries />
       <Partners />
 
       <FAQSection items={fp.faq} subtitle={fp.faqSubtitle} />
+
+      <RelatedSolutions current="fwa" />
 
       <CtaBand image={CTA_IMAGE} secondary={{ to: localePath('/what-we-do/telecommunications'), label: t.homePage.exploreTelecom }} />
 

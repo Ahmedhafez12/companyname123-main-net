@@ -272,6 +272,11 @@ export interface Translations {
   };
 
   // Command & Control page
+  solutionsShared: {
+    relatedEyebrow: string;
+    relatedTitle: string;
+    relatedHighlight: string;
+  };
   commandControlPage: {
     seoTitle: string;
     seoDescription: string;

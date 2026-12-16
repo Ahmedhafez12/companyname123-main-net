@@ -1103,6 +1103,11 @@ const ar: Translations = {
     ],
   },
 
+  solutionsShared: {
+    relatedEyebrow: "الحلول",
+    relatedTitle: "استكشف حلولنا",
+    relatedHighlight: "الأخرى",
+  },
   commandControlPage: {
     seoTitle: "حلول القيادة والتحكم | حجز للاتصالات",
     seoDescription:

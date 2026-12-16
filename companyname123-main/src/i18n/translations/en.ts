@@ -1162,6 +1162,11 @@ const en: Translations = {
     ],
   },
 
+  solutionsShared: {
+    relatedEyebrow: "Solutions",
+    relatedTitle: "Explore our other",
+    relatedHighlight: "solutions",
+  },
   commandControlPage: {
     seoTitle: "Command & Control Solutions | Hajz Telecom",
     seoDescription:
