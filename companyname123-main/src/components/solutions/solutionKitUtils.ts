@@ -15,6 +15,31 @@ export const C = {
 export const EASE = [0.22, 1, 0.36, 1] as const;
 export const GRADIENT_TEXT = `linear-gradient(135deg, ${C.cta}, ${C.accent}, ${C.secondary})`;
 
+/** Thin border used by cards and panels. */
+export const HAIRLINE = 'border border-white/[0.08]';
+/** Translucent card fill. */
+export const GLASS = 'linear-gradient(160deg, rgba(0,94,150,0.28), rgba(0,30,45,0.72))';
+
+/** The three solution pages, for cross-links between them. */
+export const SOLUTION_PAGES = [
+  {
+    key: 'telecom',
+    path: '/what-we-do/telecommunications',
+    image: '/assets/Telecommunications/Modern_premium_corporate_photography_for_a_network_fb8c7d724c.webp',
+  },
+  {
+    key: 'commandControl',
+    path: '/what-we-do/command-control',
+    image: '/assets/CommandandControl/Control_room_with_screens_9c4c709e86.webp',
+  },
+  {
+    key: 'fwa',
+    path: '/what-we-do/fixed-wireless-access',
+    image: '/assets/Telecommunications/Telecom_tower_connecting_landscape_7cdb458686.webp',
+  },
+] as const;
+export type SolutionKey = (typeof SOLUTION_PAGES)[number]['key'];
+
 export const pad = (n: number) => String(n).padStart(2, '0');
 
 export const reveal = (delay = 0, y = 28) => ({

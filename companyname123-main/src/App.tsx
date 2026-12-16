@@ -21,6 +21,9 @@ const CommandControlPage = lazy(() => import("./pages/CommandControlPage"));
 const TelecommunicationsPage = lazy(
   () => import("./pages/TelecommunicationsPage"),
 );
+const FixedWirelessAccessPage = lazy(
+  () => import("./pages/FixedWirelessAccessPage"),
+);
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 /** Transparent navbar is only for Home and About Overview. */
@@ -145,6 +148,10 @@ function App() {
                   path="/what-we-do/telecommunications"
                   element={<TelecommunicationsPage />}
                 />
+                <Route
+                  path="/what-we-do/fixed-wireless-access"
+                  element={<FixedWirelessAccessPage />}
+                />
                 <Route path="/customers" element={<CustomersPage />} />
                 <Route path="/partners" element={<PartnersPage />} />
                 <Route path="/contact" element={<ContactPage />} />
@@ -163,6 +170,10 @@ function App() {
                 <Route
                   path="/ar/what-we-do/telecommunications"
                   element={<TelecommunicationsPage />}
+                />
+                <Route
+                  path="/ar/what-we-do/fixed-wireless-access"
+                  element={<FixedWirelessAccessPage />}
                 />
                 <Route path="/ar/customers" element={<CustomersPage />} />
                 <Route path="/ar/partners" element={<PartnersPage />} />

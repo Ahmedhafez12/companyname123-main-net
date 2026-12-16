@@ -25,6 +25,7 @@ const PAGES = [
   '/about/overview',
   '/what-we-do/telecommunications',
   '/what-we-do/command-control',
+  '/what-we-do/fixed-wireless-access',
   '/customers',
   '/partners',
   '/contact',
